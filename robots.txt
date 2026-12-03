@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stickonomist.github.io/sitemap.xml
