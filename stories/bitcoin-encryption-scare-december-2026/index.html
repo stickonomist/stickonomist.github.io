@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Did a Security Warning Crash Bitcoin? The Encryption Scare, Explained | Stickonomist</title>
-<meta name="description" content="Bitcoin fell 12% in a day after the NSA urged a fast move to quantum-safe encryption. What actually protects your Bitcoin, why the warning spooked markets, and what happens next, in 8 drawings.">
+<meta name="description" content="Bitcoin fell 12% in a day, yet its lock never broke. How Bitcoin's keys work, why the real worry is the new locks, which 30% of coins are exposed, and why Bitcoin is slow to upgrade.">
 <link rel="canonical" href="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stickonomist">
-<meta property="og:title" content="Why did a security warning crash Bitcoin?">
-<meta property="og:description" content="One memo, one day, -12%. The encryption scare, explained in 8 drawings.">
+<meta property="og:title" content="The lock didn't break. So why did Bitcoin fall 12%?">
+<meta property="og:description" content="The encryption scare, explained in eight drawings.">
 <meta property="og:url" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/">
 <meta property="og:image" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="article:published_time" content="2026-12-04">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Why did a security warning crash Bitcoin?">
-<meta name="twitter:description" content="The encryption scare, explained in 8 drawings.">
+<meta name="twitter:title" content="The lock didn't break. So why did Bitcoin fall 12%?">
+<meta name="twitter:description" content="The encryption scare, explained in eight drawings.">
 <meta name="twitter:image" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/share.jpg">
 <script type="application/ld+json">
 {
@@ -26,8 +26,8 @@
   "@graph": [
     {
       "@type": "NewsArticle",
-      "headline": "Why did a security warning crash Bitcoin? The encryption scare, explained",
-      "description": "Bitcoin fell 12% in a day after the NSA urged a fast move to quantum-safe encryption. What protects your Bitcoin, why the warning spooked markets, and what happens next.",
+      "headline": "The lock didn't break. So why did Bitcoin fall 12%?",
+      "description": "How Bitcoin's keys work, why the real worry is the new post-quantum locks, which coins are exposed, and why Bitcoin is slow to upgrade.",
       "datePublished": "2026-12-04",
       "dateModified": "2026-12-04",
       "image": [
@@ -38,7 +38,7 @@
       "publisher": {"@type": "Organization", "name": "Stickonomist", "url": "https://stickonomist.github.io/"},
       "mainEntityOfPage": "https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/",
       "articleSection": "Daily Stories",
-      "keywords": "Bitcoin, encryption, post-quantum cryptography, NSA, quantum computing, AI, crypto crash"
+      "keywords": "Bitcoin, encryption, post-quantum cryptography, NSA, quantum computing, AI, BIP-360, crypto crash"
     },
     {
       "@type": "BreadcrumbList",
@@ -54,24 +54,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0a0a0a;color:#eeece4;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.65}
+body{margin:0;background:#0a0a0a;color:#eeece4;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.7}
 a{color:#f2d06b}a:hover{color:#fff3c4}
-.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{font-family:'Permanent Marker',cursive;font-size:26px;color:#eeece4;text-decoration:none}
 .nav a{margin-left:20px;font-size:15px;text-decoration:none}
 .crumbs{font-family:'Special Elite',monospace;font-size:14px;color:#a8a8a8;letter-spacing:1px;text-transform:uppercase}
 .crumbs a{color:#a8a8a8}
 h1{font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(38px,6vw,62px);line-height:1.08;margin:14px 0 14px}
-.dek{font-size:21px;color:#d2d2d2;margin:0 0 10px}
+.dek{font-size:21px;color:#d2d2d2;max-width:760px;margin:0 0 10px}
 .meta{font-family:'Special Elite',monospace;font-size:14px;color:#a8a8a8;letter-spacing:1px}
-.frame{border-top:1px solid #262626;padding:36px 0}
-.frame img{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:22px}
-.chap{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#f2d06b;margin:0 0 6px}
-h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:32px;line-height:1.15;margin:0 0 10px}
+.frame{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;border-top:1px solid #262626;padding:40px 0}
+.frame img{width:400px;max-width:100%;height:auto;border-radius:14px;flex:0 0 auto}
+.frame>div{flex:1 1 340px;min-width:0}
+.frame p{margin:0 0 14px}
+.chap{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#f2d06b;margin:0 0 6px!important}
+h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:32px;line-height:1.15;margin:0 0 14px}
+.num{border-left:3px solid #f2d06b;padding:4px 0 4px 14px;color:#d2d2d2;font-size:16px}
 .box{background:#141414;border-radius:16px;padding:28px 30px;margin:40px 0}
 .box h2{font-size:28px}
-ul.src{font-size:15px;color:#d2d2d2;padding-left:20px}
+ul.gloss{padding-left:20px;margin:0}ul.gloss li{margin-bottom:8px}.frame ul{padding-left:20px;margin:0 0 14px}ul.src{font-size:15px;color:#d2d2d2;padding-left:20px}
 .cta{text-align:center;padding:56px 0 72px}
 .cta form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
 .cta input{flex:1 1 260px;max-width:360px;min-height:50px;padding:0 16px;border-radius:12px;border:2px solid #454545;background:#1a1a1a;color:#eeece4;font-size:16px;font-family:inherit}
@@ -90,71 +93,128 @@ footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8
 <main>
 <article>
 <p class="crumbs"><a href="/">Home</a> / <a href="/stories/">Daily Stories</a> / Dec 4, 2026</p>
-<h1>Why did a security warning crash Bitcoin?</h1>
-<p class="dek">On Thursday, Bitcoin had its worst day since February, after a US security agency urged a fast move to new, quantum-safe encryption. Here is what actually protects your Bitcoin, why one memo spooked the market, and what happens next.</p>
-<p class="meta">DAILY STORY · DECEMBER 4, 2026 · 3-MINUTE READ</p>
+<h1>The lock didn't break. So why did Bitcoin fall 12%?</h1>
+<p class="dek">Nobody hacked Bitcoin this week, and no coins were stolen. Yet it had its worst day since February. The real story is not about the lock Bitcoin uses today. It's about the new locks the world was planning to switch to, and how fast AI is getting at math.</p>
+<p class="meta">DAILY STORY · DECEMBER 4, 2026 · 7-MINUTE READ</p>
 
 <section class="frame">
-<img src="img/01-small.webp" srcset="img/01-small.webp 800w, img/01.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" alt="A Bitcoin coin at the top of a staircase with an arrow plunging down, titled why did a security warning crash Bitcoin: one memo, one day, minus 12 percent">
-<p class="chap">The question</p><h2>One memo. One day. Down 12%.</h2>
-<p>On December 3, Bitcoin fell about 12% to around $52,450, its worst day since February. Nothing was hacked and no coins were stolen. So what happened?</p>
+<img src="img/01-small.webp" srcset="img/01-small.webp 540w, img/01.webp 1080w" sizes="400px" width="540" height="675" alt="An intact padlock labelled still locked next to a Bitcoin coin falling to 52,452 dollars, under the question: the lock didn't break, so why did Bitcoin fall 12 percent in a day?">
+<div><p class="chap">The question</p><h2>A crash without a crime</h2>
+<p>On Thursday, December 3, Bitcoin fell about 12% to roughly $52,450. At one point it touched $50,926, its lowest price since August 2024. It was its worst single day since February.</p>
+<p>Usually a fall like that has an obvious cause: a crypto company collapses, a hacker steals coins, or a government bans something. This time, nothing like that happened. The trigger was a warning from a US security agency, and a few math research papers that most investors will never read.</p>
+<p>To see why that was enough, start with how a Bitcoin is protected.</p>
+</div>
 </section>
 
 <section class="frame">
-<img src="img/02-small.webp" srcset="img/02-small.webp 800w, img/02.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A memo dated December 2, 2026 from the NSA stamped urgent, next to the words immediately accelerate the move to quantum-safe encryption">
-<p class="chap">The news</p><h2>A warning from the people who guard secrets</h2>
-<p>On December 2, the US National Security Agency told the operators of national security systems to "immediately accelerate" their move to post-quantum cryptography: new kinds of encryption designed to survive future quantum computers. The reason: AI companies had reported recent discoveries that affect "some cryptographic systems currently in use".</p>
+<img src="img/02-small.webp" srcset="img/02-small.webp 540w, img/02.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A padlock everyone can see and a yellow key only you hold. Below: making the lock from the key is easy, working out the key from the lock is practically impossible">
+<div><p class="chap">The lock</p><h2>A padlock everyone can see, a key only you hold</h2>
+<p>Imagine your Bitcoin sits in a glass box in the middle of a busy town square. Everyone can see the box and the padlock on it. Only one key in the world opens it, and you hold it.</p>
+<p>That's roughly how Bitcoin works. Your secret key (Bitcoin people call it your <em>private key</em>) is a very long secret number. From it, your wallet creates the padlock (the <em>public key</em>), which anyone can look at. When you send Bitcoin, you prove you have the key without ever showing it.</p>
+<p>The clever part: making the padlock from the key is easy, but working out the key by staring at the padlock is practically impossible. It's like mixing paint. Yellow and blue make green in a second, but nobody can un-mix the green back into the exact yellow and blue. Today's fastest computers would need far longer than the age of the universe to do it.</p>
+<p>Your banking app and messaging apps use the same kind of one-way math. As long as nobody can un-mix the paint, your coins are safe.</p>
+</div>
 </section>
 
 <section class="frame">
-<img src="img/03-small.webp" srcset="img/03-small.webp 800w, img/03.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A padlock labelled your Bitcoin and a yellow key labelled private key: anyone can see the lock, only the key opens it. No bank, just math">
-<p class="chap">The lock</p><h2>No bank. Just math.</h2>
-<p>Your Bitcoin isn't kept in a bank vault. It's protected by a mathematical lock. Everyone can see the lock (your public address), but only the matching private key, which only you hold, can open it and move the coins. If someone could forge that key, they could take the coins.</p>
+<img src="img/03-small.webp" srcset="img/03-small.webp 540w, img/03.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Today's lock, used by Bitcoin and banks, with an upgrade arrow to a new quantum-proof lock that has a red crack in it: a crack in the escape route">
+<div><p class="chap">The twist</p><h2>The crack was in the escape route</h2>
+<p>For years, experts have known about one machine that could, in theory, un-mix the paint: a <strong>quantum computer</strong>. An ordinary computer is like a person trying keys in a lock one by one. A big enough quantum computer would be more like a master locksmith who can study the padlock and work out a shortcut to the key. Such a machine doesn't exist yet, but people are building them.</p>
+<p>So the world made a plan: swap today's padlocks for new, <strong>quantum-proof</strong> ones built on a completely different kind of math puzzle. In 2024 the US agency that sets official technical standards approved the new designs. Governments and banks have started switching.</p>
+<p>Then, on November 30, AI company Anthropic published research showing a theoretical way to pick two of those new quantum-proof locks. It stressed this is not a practical danger: the attack would need a perfect computer the size of a galaxy. But it said it now felt less sure that the math behind the new locks will hold up in the long run.</p>
+<p>Two days later, the US National Security Agency told the people running sensitive government systems to "immediately accelerate" their switch to quantum-proof locks. Officials said several AI companies had reported "recent discoveries" affecting some of today's security systems. They haven't said which ones.</p>
+<p class="num">The surprise: the worry was not that Bitcoin's lock broke. It was that the escape route, the new lock everyone planned to move to, might be weaker than hoped.</p>
+</div>
 </section>
 
 <section class="frame">
-<img src="img/04-small.webp" srcset="img/04-small.webp 800w, img/04.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="Yellow and blue paint buckets mixing easily into green, with a red arrow showing that un-mixing it is practically impossible">
-<p class="chap">The math</p><h2>Easy one way, near-impossible back</h2>
-<p>The lock works like mixing paint. Mixing yellow and blue into green is easy. Un-mixing green back into the exact yellow and blue is practically impossible. Encryption uses math problems like that: easy to do, but so hard to reverse that today's computers would take an impractically long time to work out your private key.</p>
+<img src="img/04-small.webp" srcset="img/04-small.webp 540w, img/04.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A tiny bar labelled today and a tall red bar labelled needed, showing the size of quantum computer required to break Bitcoin, next to a stick figure at a blackboard labelled AI doing math">
+<div><p class="chap">The real fear</p><h2>Not today's threat, but how fast things are moving</h2>
+<p>Officials were careful to say these AI advances "do not present an immediate and widespread threat" to the security we use today. No quantum computer today can crack Bitcoin.</p>
+<p>But look at how the estimates have moved. A quantum computer's power is measured in <em>qubits</em>, its basic working parts, a bit like the cylinders in an engine. In 2022, researchers reckoned you'd need about 13 million of them to crack one Bitcoin key in a day. Google's quantum team now thinks fewer than 500,000 could do it in about nine minutes, though probably not before the 2030s. The machine needed keeps getting smaller.</p>
+<p>That's the real fear. Security experts assumed they had years, maybe decades, to change the locks. If AI keeps finding shortcuts in the math, that time could shrink. Nobody knows by how much, and markets hate not knowing.</p>
+<p>Not everyone was alarmed. One leading cryptography professor said the bigger mistake would be to <em>slow down</em> the switch to new locks, because today's older locks are the easiest for a future quantum computer to pick.</p>
+</div>
 </section>
 
 <section class="frame">
-<img src="img/05-small.webp" srcset="img/05-small.webp 800w, img/05.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A robot labelled AI with a question mark beside a padlock: what if a new tool can un-mix the paint">
-<p class="chap">The fear</p><h2>What if someone finds a way to un-mix the paint?</h2>
-<p>For years, the worry has been that powerful quantum computers could one day reverse some of these math problems. The new fear is that AI is speeding up the mathematics behind code-breaking too. Nobody has publicly shown that Bitcoin's lock is broken, but markets react to doubt, not just proof.</p>
+<img src="img/05-small.webp" srcset="img/05-small.webp 540w, img/05.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Ten Bitcoin coins, three of them red: about 3 in 10 Bitcoin already have their padlock on show. Exposed groups: old wallets including Satoshi's coins, reused addresses, and crypto exchanges">
+<div><p class="chap">Who is exposed</p><h2>About 3 in 10 coins already have their padlock on show</h2>
+<p>Here's a detail most headlines skip. To pick a lock, an attacker first needs to see the padlock. For most Bitcoin, the padlock is still hidden inside a sealed envelope. Bitcoin's public record book only shows a scrambled fingerprint of it. The envelope only gets opened when the owner spends from it.</p>
+<p>But for a big chunk of Bitcoin, the envelope is already open. Research firm Glassnode counts about <strong>6.04 million Bitcoin, or 30.2% of all coins</strong>, with the padlock on show. They come from three places:</p>
+<ul>
+<li><strong>Very old wallets.</strong> In Bitcoin's early days, padlocks were shown openly. That includes coins believed to belong to Bitcoin's mysterious creator, Satoshi Nakamoto.</li>
+<li><strong>Reused envelopes.</strong> People who keep receiving money at an address they've already spent from, so the padlock is already out.</li>
+<li><strong>Crypto exchanges.</strong> Trading platforms that hold coins for their customers account for about 1.63 million of these coins.</li>
+</ul>
+<p class="num">Why it matters: if a lock-picking machine ever arrives, these coins are first in line, and the owners wouldn't even need to be doing anything for them to be taken.</p>
+</div>
 </section>
 
 <section class="frame">
-<img src="img/06-small.webp" srcset="img/06-small.webp 800w, img/06.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A falling price line ending at 52,452 dollars, minus 12 percent in one day, with stick figures rushing to an exit door">
-<p class="chap">The rush</p><h2>Sell first, ask questions later</h2>
-<p>Bitcoin's value rests on trust that the lock holds. When that trust wobbled, holders rushed for the exit. Bitcoin hit its lowest level since 2024, and the value of the whole crypto market dropped below $2 trillion.</p>
+<img src="img/06-small.webp" srcset="img/06-small.webp 540w, img/06.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A bank with one person making one decision, compared with Bitcoin where a crowd of thousands must agree. Then every owner must move their own coins, and lost coins can never move">
+<div><p class="chap">Why it's slow</p><h2>A bank changes its locks. Bitcoin has to vote.</h2>
+<p>When a bank wants better security, a small team decides and the IT department rolls it out. Customers barely notice.</p>
+<p>Bitcoin has no boss and no head office. It's run by thousands of volunteers, computer operators, companies and users around the world. Changing its rules is like changing the rules of a sport played in every country at once with no governing body: everyone has to agree, and that usually takes years.</p>
+<p>Work has started. Developers have written a proposal for a new kind of address that keeps the padlock hidden (it's called BIP-360, short for "Bitcoin Improvement Proposal"). It is still a draft, and even its authors call it a first step. A tougher draft would give everyone about five years to move their coins to the new locks, then freeze any coins left behind.</p>
+<p>And that's the hardest part. New locks only protect coins whose owners actually move them. Coins whose keys are lost, and there are many, can never be moved. Freeze them, or leave them for a future thief? Both answers are uncomfortable.</p>
+</div>
 </section>
 
 <section class="frame">
-<img src="img/07-small.webp" srcset="img/07-small.webp 800w, img/07.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="Three doors labelled banks, chat apps and Bitcoin. Banks and chat apps have new yellow locks, Bitcoin's lock is marked next, under the quote not an immediate threat">
-<p class="chap">The turn</p><h2>"Not an immediate threat", but change the locks</h2>
-<p>US cyber officials said the AI advances "do not present an immediate and widespread threat" to today's encryption. Their message is to upgrade now, before it becomes one. Banks and tech companies are being urged to replace the encryption behind online banking and messaging. Bitcoin can upgrade too, but it's slower: thousands of independent users around the world have to agree on any change to its rules.</p>
+<img src="img/07-small.webp" srcset="img/07-small.webp 540w, img/07.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Falling dominoes: worry plus borrowed money equals a crash. The price falls, so borrowed bets get force-sold, so the price falls more">
+<div><p class="chap">Why −12%</p><h2>Worry plus borrowed money equals a crash</h2>
+<p>Worry alone rarely knocks 12% off something in a day. Borrowed money does.</p>
+<p>Many crypto traders bet with money they've borrowed from the trading platform. It works a bit like a mortgage with a hair trigger: if the price falls below a certain line, the platform automatically sells your coins to get its loan back, without asking you.</p>
+<p>Those automatic sales push the price down further, which crosses the next trader's line, which triggers more selling. Like dominoes. On Thursday, more than $2 billion of these borrowed bets were wiped out, and the value of all cryptocurrencies combined dropped below $2 trillion.</p>
+<p>So the warning didn't cause a 12% fall on its own. It tipped the first domino in a market full of borrowed money.</p>
+</div>
 </section>
 
 <section class="frame">
-<img src="img/08-small.webp" srcset="img/08-small.webp 800w, img/08.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A Bitcoin coin under a padlock beside the lesson: Bitcoin is worth what people trust its lock to hold">
-<p class="chap">The lesson</p><h2>Bitcoin is worth what people trust its lock to hold</h2>
-<p>There is no company or government behind Bitcoin. Its value depends on people believing the math protecting it is unbreakable. Even a hint of doubt can move the price, long before anyone actually picks the lock. What to watch next: how quickly the crypto world agrees on new, quantum-safe locks.</p>
+<img src="img/08-small.webp" srcset="img/08-small.webp 540w, img/08.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Markets price doubt, not proof. A checklist of what to watch: Bitcoin's upgrade plan, quantum computer progress, checks on the new locks, and whether holders move exposed coins">
+<div><p class="chap">What to watch</p><h2>Markets price doubt, not proof</h2>
+<p>A dollar is backed by the US government. A share is backed by a company. Bitcoin is backed by nothing except a belief that its lock can't be picked. That makes it unusually sensitive to doubt, even when, as this week, nothing has actually been broken.</p>
+<p>Four things will tell you whether this was a blip or the start of something bigger:</p>
+<ul>
+<li><strong>Bitcoin's upgrade plan.</strong> Does the proposal to hide padlocks win support, and how quickly?</li>
+<li><strong>Quantum computers.</strong> Any big jump in their size shortens the clock.</li>
+<li><strong>Checks on the new locks.</strong> Experts are now testing whether the quantum-proof designs need fixing.</li>
+<li><strong>Exposed coins.</strong> Watch whether exchanges and big holders move coins into sealed envelopes.</li>
+</ul>
+</div>
 </section>
 
 <section class="box">
-<h2>The idea behind this story</h2>
-<p>Modern encryption relies on "one-way" math: problems that are easy to do and extremely hard to reverse. Post-quantum cryptography is a newer family of locks built on different math problems, designed to stay hard even for future quantum computers.</p>
+<h2>Words in this story, in plain English</h2>
+<ul class="gloss">
+<li><strong>Private key:</strong> the secret key that opens your Bitcoin. Lose it and the coins are gone for good.</li>
+<li><strong>Public key:</strong> the padlock made from your key. Anyone can see it and check it's yours, but can't open it.</li>
+<li><strong>Quantum computer:</strong> a new kind of computer that, for certain puzzles, can find shortcuts ordinary computers can't. Still small and experimental.</li>
+<li><strong>Qubit:</strong> a quantum computer's basic working part. More qubits means a more powerful machine.</li>
+<li><strong>Quantum-proof (post-quantum) security:</strong> new locks designed so even a big quantum computer can't pick them.</li>
+<li><strong>Crypto exchange:</strong> an app or website where people buy, sell and store crypto, like a brokerage for coins.</li>
+<li><strong>Leverage:</strong> betting with borrowed money. It makes gains and losses bigger.</li>
+<li><strong>Liquidation:</strong> when a platform automatically sells a borrower's coins because the price fell too far.</li>
+</ul>
 </section>
 
 <section class="box">
 <h2>Sources</h2>
-<p style="font-size:15px;color:#a8a8a8;margin-top:0">Figures as reported December 2–4, 2026.</p>
+<p style="font-size:15px;color:#a8a8a8;margin-top:0">Figures as reported up to December 4, 2026.</p>
 <ul class="src">
-<li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" rel="nofollow">The Record, Feds: AI firms disclosed "recent discoveries" on cryptography; NSA wants quicker switch to quantum resistance, Dec 2, 2026 (updated Dec 3)</a></li>
+<li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" rel="nofollow">The Record, Feds: AI firms disclosed "recent discoveries" on cryptography; NSA wants quicker switch to quantum resistance, Dec 2, 2026</a></li>
+<li><a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" rel="nofollow">Al Jazeera, Anthropic unveils method to theoretically break post-quantum encryption, Dec 1, 2026</a></li>
 <li><a href="https://www.cbsnews.com/news/nsa-post-quantum-security-ai-quantum-computing/" rel="nofollow">CBS News, NSA urges agencies to strengthen defenses as AI and quantum computing threaten encryption, Dec 3, 2026</a></li>
-<li><a href="https://www.nextgov.com/cybersecurity/2026/12/anthropic-research-raises-questions-about-security-post-quantum-encryption/417476/" rel="nofollow">Nextgov/FCW, Anthropic research raises questions about security of post-quantum encryption, Dec 2026</a></li>
-<li><a href="https://eurasiabusinessnews.com/2026/12/04/stock-market-today-december-3-2026-bitcoin-slides-12-on-fears-ai-could-crack-crypto-security-nasdaq-gains-0-3-gold-jumps-to-3733/" rel="nofollow">Eurasia Business News, Stock Market Today, Dec 3, 2026</a>: Bitcoin down 12% to $52,452; crypto market below $2 trillion (citing Reuters).</li>
+<li><a href="https://www.nextgov.com/cybersecurity/2026/12/anthropic-research-raises-questions-about-security-post-quantum-encryption/417476/" rel="nofollow">Nextgov/FCW, Anthropic research raises questions about security of post-quantum encryption</a></li>
+<li><a href="https://insights.glassnode.com/measuring-bitcoins-quantum-exposed-supply/" rel="nofollow">Glassnode, Measuring Bitcoin's quantum-exposed supply</a></li>
+<li><a href="https://www.coindesk.com/tech/2026/04/25/clock-is-ticking-for-bitcoin-to-prevent-quantum-threat-as-it-could-drain-6-9-million-btc-including-satoshi-s" rel="nofollow">CoinDesk, Clock is ticking for bitcoin to prevent quantum threat, Apr 25, 2026</a></li>
+<li><a href="https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not" rel="nofollow">Cointelegraph, Bitcoin's quantum upgrade path: what BIP-360 changes and what it does not</a></li>
+<li><a href="https://decrypt.co/364450/new-bitcoin-proposal-would-freeze-coins-to-counter-quantum-threat" rel="nofollow">Decrypt, New Bitcoin proposal would freeze coins to counter quantum threat (BIP-361)</a></li>
+<li><a href="https://heise.de/-11244911" rel="nofollow">heise, Quantum computer researchers: Bitcoin encryption breakable in a few years (Google Quantum AI estimate)</a></li>
+<li><a href="https://www.schneier.com/blog/archives/2022/02/breaking-245-bit-elliptic-curve-encryption-with-a-quantum-computer.html" rel="nofollow">Schneier on Security, Breaking 256-bit elliptic curve encryption with a quantum computer (2022 estimate)</a></li>
+<li><a href="https://cryptobriefing.com/bitcoin-quantum-security-6-million-coins-exposed/" rel="nofollow">Crypto Briefing, Bitcoin faces a quantum security challenge with roughly 6 million coins exposed</a></li>
+<li><a href="https://eurasiabusinessnews.com/2026/12/04/stock-market-today-december-3-2026-bitcoin-slides-12-on-fears-ai-could-crack-crypto-security-nasdaq-gains-0-3-gold-jumps-to-3733/" rel="nofollow">Eurasia Business News, Stock Market Today, Dec 3, 2026</a> (price, liquidations and market value, citing Reuters and The Block)</li>
 </ul>
 <p style="font-size:14px;color:#a8a8a8">For education only. Not financial advice.</p>
 </section>
@@ -162,7 +222,7 @@ footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8
 
 <section class="cta" id="join">
 <h2>One money story a day, drawn simply</h2>
-<p style="color:#d2d2d2">Get each daily story in your inbox. Three minutes, no jargon.</p>
+<p style="color:#d2d2d2">Get each daily story in your inbox. No jargon.</p>
 <form action="/#subscribe" method="post">
 <label for="email" class="sr">Email address</label>
 <input id="email" name="email" type="email" required placeholder="you@email.com">
