@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Did a Security Warning Crash Bitcoin? The Encryption Scare, Explained | Stickonomist</title>
+<meta name="description" content="Bitcoin fell 12% in a day after the NSA urged a fast move to quantum-safe encryption. What actually protects your Bitcoin, why the warning spooked markets, and what happens next, in 8 drawings.">
+<link rel="canonical" href="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stickonomist">
+<meta property="og:title" content="Why did a security warning crash Bitcoin?">
+<meta property="og:description" content="One memo, one day, -12%. The encryption scare, explained in 8 drawings.">
+<meta property="og:url" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/">
+<meta property="og:image" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why did a security warning crash Bitcoin?">
+<meta name="twitter:description" content="The encryption scare, explained in 8 drawings.">
+<meta name="twitter:image" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/share.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "Why did a security warning crash Bitcoin? The encryption scare, explained",
+      "description": "Bitcoin fell 12% in a day after the NSA urged a fast move to quantum-safe encryption. What protects your Bitcoin, why the warning spooked markets, and what happens next.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "image": [
+        "https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/share.jpg",
+        "https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/01.webp"
+      ],
+      "author": {"@type": "Organization", "name": "Stickonomist", "url": "https://stickonomist.github.io/"},
+      "publisher": {"@type": "Organization", "name": "Stickonomist", "url": "https://stickonomist.github.io/"},
+      "mainEntityOfPage": "https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/",
+      "articleSection": "Daily Stories",
+      "keywords": "Bitcoin, encryption, post-quantum cryptography, NSA, quantum computing, AI, crypto crash"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Stickonomist", "item": "https://stickonomist.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "Daily Stories", "item": "https://stickonomist.github.io/stories/"},
+        {"@type": "ListItem", "position": 3, "name": "Why did a security warning crash Bitcoin?"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a;color:#eeece4;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:#f2d06b}a:hover{color:#fff3c4}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{font-family:'Permanent Marker',cursive;font-size:26px;color:#eeece4;text-decoration:none}
+.nav a{margin-left:20px;font-size:15px;text-decoration:none}
+.crumbs{font-family:'Special Elite',monospace;font-size:14px;color:#a8a8a8;letter-spacing:1px;text-transform:uppercase}
+.crumbs a{color:#a8a8a8}
+h1{font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(38px,6vw,62px);line-height:1.08;margin:14px 0 14px}
+.dek{font-size:21px;color:#d2d2d2;margin:0 0 10px}
+.meta{font-family:'Special Elite',monospace;font-size:14px;color:#a8a8a8;letter-spacing:1px}
+.frame{border-top:1px solid #262626;padding:36px 0}
+.frame img{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:22px}
+.chap{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#f2d06b;margin:0 0 6px}
+h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:32px;line-height:1.15;margin:0 0 10px}
+.box{background:#141414;border-radius:16px;padding:28px 30px;margin:40px 0}
+.box h2{font-size:28px}
+ul.src{font-size:15px;color:#d2d2d2;padding-left:20px}
+.cta{text-align:center;padding:56px 0 72px}
+.cta form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.cta input{flex:1 1 260px;max-width:360px;min-height:50px;padding:0 16px;border-radius:12px;border:2px solid #454545;background:#1a1a1a;color:#eeece4;font-size:16px;font-family:inherit}
+.cta button{min-height:50px;padding:0 24px;border:none;border-radius:12px;background:#f2d06b;color:#0a0a0a;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer}
+footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8a8a8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/">Stickonomist</a>
+<nav class="nav"><a href="/stories/">Daily Stories</a><a href="/#subscribe">Subscribe</a></nav>
+</header>
+
+<main>
+<article>
+<p class="crumbs"><a href="/">Home</a> / <a href="/stories/">Daily Stories</a> / Dec 4, 2026</p>
+<h1>Why did a security warning crash Bitcoin?</h1>
+<p class="dek">On Thursday, Bitcoin had its worst day since February, after a US security agency urged a fast move to new, quantum-safe encryption. Here is what actually protects your Bitcoin, why one memo spooked the market, and what happens next.</p>
+<p class="meta">DAILY STORY · DECEMBER 4, 2026 · 3-MINUTE READ</p>
+
+<section class="frame">
+<img src="img/01-small.webp" srcset="img/01-small.webp 800w, img/01.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" alt="A Bitcoin coin at the top of a staircase with an arrow plunging down, titled why did a security warning crash Bitcoin: one memo, one day, minus 12 percent">
+<p class="chap">The question</p><h2>One memo. One day. Down 12%.</h2>
+<p>On December 3, Bitcoin fell about 12% to around $52,450, its worst day since February. Nothing was hacked and no coins were stolen. So what happened?</p>
+</section>
+
+<section class="frame">
+<img src="img/02-small.webp" srcset="img/02-small.webp 800w, img/02.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A memo dated December 2, 2026 from the NSA stamped urgent, next to the words immediately accelerate the move to quantum-safe encryption">
+<p class="chap">The news</p><h2>A warning from the people who guard secrets</h2>
+<p>On December 2, the US National Security Agency told the operators of national security systems to "immediately accelerate" their move to post-quantum cryptography: new kinds of encryption designed to survive future quantum computers. The reason: AI companies had reported recent discoveries that affect "some cryptographic systems currently in use".</p>
+</section>
+
+<section class="frame">
+<img src="img/03-small.webp" srcset="img/03-small.webp 800w, img/03.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A padlock labelled your Bitcoin and a yellow key labelled private key: anyone can see the lock, only the key opens it. No bank, just math">
+<p class="chap">The lock</p><h2>No bank. Just math.</h2>
+<p>Your Bitcoin isn't kept in a bank vault. It's protected by a mathematical lock. Everyone can see the lock (your public address), but only the matching private key, which only you hold, can open it and move the coins. If someone could forge that key, they could take the coins.</p>
+</section>
+
+<section class="frame">
+<img src="img/04-small.webp" srcset="img/04-small.webp 800w, img/04.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="Yellow and blue paint buckets mixing easily into green, with a red arrow showing that un-mixing it is practically impossible">
+<p class="chap">The math</p><h2>Easy one way, near-impossible back</h2>
+<p>The lock works like mixing paint. Mixing yellow and blue into green is easy. Un-mixing green back into the exact yellow and blue is practically impossible. Encryption uses math problems like that: easy to do, but so hard to reverse that today's computers would take an impractically long time to work out your private key.</p>
+</section>
+
+<section class="frame">
+<img src="img/05-small.webp" srcset="img/05-small.webp 800w, img/05.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A robot labelled AI with a question mark beside a padlock: what if a new tool can un-mix the paint">
+<p class="chap">The fear</p><h2>What if someone finds a way to un-mix the paint?</h2>
+<p>For years, the worry has been that powerful quantum computers could one day reverse some of these math problems. The new fear is that AI is speeding up the mathematics behind code-breaking too. Nobody has publicly shown that Bitcoin's lock is broken, but markets react to doubt, not just proof.</p>
+</section>
+
+<section class="frame">
+<img src="img/06-small.webp" srcset="img/06-small.webp 800w, img/06.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A falling price line ending at 52,452 dollars, minus 12 percent in one day, with stick figures rushing to an exit door">
+<p class="chap">The rush</p><h2>Sell first, ask questions later</h2>
+<p>Bitcoin's value rests on trust that the lock holds. When that trust wobbled, holders rushed for the exit. Bitcoin hit its lowest level since 2024, and the value of the whole crypto market dropped below $2 trillion.</p>
+</section>
+
+<section class="frame">
+<img src="img/07-small.webp" srcset="img/07-small.webp 800w, img/07.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="Three doors labelled banks, chat apps and Bitcoin. Banks and chat apps have new yellow locks, Bitcoin's lock is marked next, under the quote not an immediate threat">
+<p class="chap">The turn</p><h2>"Not an immediate threat", but change the locks</h2>
+<p>US cyber officials said the AI advances "do not present an immediate and widespread threat" to today's encryption. Their message is to upgrade now, before it becomes one. Banks and tech companies are being urged to replace the encryption behind online banking and messaging. Bitcoin can upgrade too, but it's slower: thousands of independent users around the world have to agree on any change to its rules.</p>
+</section>
+
+<section class="frame">
+<img src="img/08-small.webp" srcset="img/08-small.webp 800w, img/08.webp 1200w" sizes="(max-width: 900px) 100vw, 852px" width="1200" height="750" loading="lazy" alt="A Bitcoin coin under a padlock beside the lesson: Bitcoin is worth what people trust its lock to hold">
+<p class="chap">The lesson</p><h2>Bitcoin is worth what people trust its lock to hold</h2>
+<p>There is no company or government behind Bitcoin. Its value depends on people believing the math protecting it is unbreakable. Even a hint of doubt can move the price, long before anyone actually picks the lock. What to watch next: how quickly the crypto world agrees on new, quantum-safe locks.</p>
+</section>
+
+<section class="box">
+<h2>The idea behind this story</h2>
+<p>Modern encryption relies on "one-way" math: problems that are easy to do and extremely hard to reverse. Post-quantum cryptography is a newer family of locks built on different math problems, designed to stay hard even for future quantum computers.</p>
+</section>
+
+<section class="box">
+<h2>Sources</h2>
+<p style="font-size:15px;color:#a8a8a8;margin-top:0">Figures as reported December 2–4, 2026.</p>
+<ul class="src">
+<li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" rel="nofollow">The Record, Feds: AI firms disclosed "recent discoveries" on cryptography; NSA wants quicker switch to quantum resistance, Dec 2, 2026 (updated Dec 3)</a></li>
+<li><a href="https://www.cbsnews.com/news/nsa-post-quantum-security-ai-quantum-computing/" rel="nofollow">CBS News, NSA urges agencies to strengthen defenses as AI and quantum computing threaten encryption, Dec 3, 2026</a></li>
+<li><a href="https://www.nextgov.com/cybersecurity/2026/12/anthropic-research-raises-questions-about-security-post-quantum-encryption/417476/" rel="nofollow">Nextgov/FCW, Anthropic research raises questions about security of post-quantum encryption, Dec 2026</a></li>
+<li><a href="https://eurasiabusinessnews.com/2026/12/04/stock-market-today-december-3-2026-bitcoin-slides-12-on-fears-ai-could-crack-crypto-security-nasdaq-gains-0-3-gold-jumps-to-3733/" rel="nofollow">Eurasia Business News, Stock Market Today, Dec 3, 2026</a>: Bitcoin down 12% to $52,452; crypto market below $2 trillion (citing Reuters).</li>
+</ul>
+<p style="font-size:14px;color:#a8a8a8">For education only. Not financial advice.</p>
+</section>
+</article>
+
+<section class="cta" id="join">
+<h2>One money story a day, drawn simply</h2>
+<p style="color:#d2d2d2">Get each daily story in your inbox. Three minutes, no jargon.</p>
+<form action="/#subscribe" method="post">
+<label for="email" class="sr">Email address</label>
+<input id="email" name="email" type="email" required placeholder="you@email.com">
+<button type="submit">Subscribe</button>
+</form>
+</section>
+</main>
+
+<footer>Stickonomist · Business, drawn simply. · <a href="/stories/">All daily stories</a></footer>
+</div>
+</body>
+</html>
