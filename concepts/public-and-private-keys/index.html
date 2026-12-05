@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public and private keys, Explained Simply in Drawings | Stickonomist</title>
+<meta name="description" content="If Bitcoin is just numbers, what stops someone taking yours? Bitcoin is protected by a pair of keys: a public one anyone can see and a private one only you hold. One-way math makes it easy to create the lock and practically impossible to work backwards to the key.">
+<link rel="canonical" href="https://stickonomist.github.io/concepts/public-and-private-keys/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stickonomist">
+<meta property="og:title" content="Public and private keys, Explained Simply in Drawings | Stickonomist">
+<meta property="og:description" content="If Bitcoin is just numbers, what stops someone taking yours? Bitcoin is protected by a pair of keys: a public one anyone can see and a private one only you hold. One-way math makes it easy to create the lock and practically impossible to work backwards to the key.">
+<meta property="og:url" content="https://stickonomist.github.io/concepts/public-and-private-keys/">
+<meta property="og:image" content="https://stickonomist.github.io/concepts/public-and-private-keys/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stickonomist.github.io/concepts/public-and-private-keys/img/share.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Public and private keys, explained simply",
+   "description": "Bitcoin is protected by a pair of keys: a public one anyone can see and a private one only you hold. One-way math makes it easy to create the lock and practically impossible to work backwards to the key.",
+   "image": "https://stickonomist.github.io/concepts/public-and-private-keys/img/share.jpg",
+   "datePublished": "2026-12-05",
+   "dateModified": "2026-12-05",
+   "author": {
+    "@type": "Organization",
+    "name": "Stickonomist",
+    "url": "https://stickonomist.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Stickonomist",
+    "url": "https://stickonomist.github.io/"
+   },
+   "mainEntityOfPage": "https://stickonomist.github.io/concepts/public-and-private-keys/",
+   "articleSection": "Concepts"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Stickonomist",
+     "item": "https://stickonomist.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Concepts",
+     "item": "https://stickonomist.github.io/concepts/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Public and private keys"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a;color:#eeece4;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.7}
+a{color:#f2d06b}a:hover{color:#fff3c4}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{font-family:'Permanent Marker',cursive;font-size:26px;color:#eeece4;text-decoration:none}
+.nav a{margin-left:20px;font-size:15px;text-decoration:none}
+.crumbs{font-family:'Special Elite',monospace;font-size:14px;color:#a8a8a8;letter-spacing:1px;text-transform:uppercase}
+.crumbs a{color:#a8a8a8}
+h1{font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.08;margin:14px 0 14px}
+.dek{font-size:21px;color:#d2d2d2;max-width:760px;margin:0 0 10px}
+.meta,.chap,.lab{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.meta{color:#a8a8a8}.chap,.lab{color:#f2d06b;margin:0 0 6px}
+h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:32px;line-height:1.15;margin:0 0 14px}
+.frame{display:flex;flex-wrap:wrap;gap:36px;align-items:center;border-top:1px solid #262626;padding:36px 0}
+.frame img{width:400px;max-width:100%;height:auto;border-radius:14px;flex:0 0 auto}
+.frame>div{flex:1 1 340px;min-width:0}
+.box{background:#141414;border-radius:16px;padding:28px 30px;margin:36px 0}
+.box h2{font-size:28px}
+.box ul{padding-left:20px;margin:0}.box li{margin-bottom:8px}
+ul.src{font-size:15px;color:#d2d2d2}
+.sec{border-top:1px solid #262626;padding:40px 0}
+.sec h2{font-size:36px;margin-bottom:4px}
+.sec .sd{color:#a8a8a8;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{display:block;text-decoration:none;color:#eeece4;background:#141414;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:auto;display:block}
+.card span{display:block;padding:12px 14px 14px;font-weight:600;font-size:17px;line-height:1.35}
+.card:hover span{color:#f2d06b}
+.soon{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.soon span{font-size:14px;color:#8a8a8a;border:1px dashed #3a3a3a;border-radius:999px;padding:5px 12px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.jump a{font-size:15px;text-decoration:none;border:1px solid #3a3a3a;border-radius:999px;padding:6px 14px;color:#eeece4}
+.jump a:hover{border-color:#f2d06b;color:#f2d06b}
+.cta{text-align:center;padding:48px 0 64px}
+.cta form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.cta input{flex:1 1 260px;max-width:360px;min-height:50px;padding:0 16px;border-radius:12px;border:2px solid #454545;background:#1a1a1a;color:#eeece4;font-size:16px;font-family:inherit}
+.cta button{min-height:50px;padding:0 24px;border:none;border-radius:12px;background:#f2d06b;color:#0a0a0a;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer}
+footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8a8a8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/">Stickonomist</a>
+<nav class="nav"><a href="/stories/">Daily Stories</a><a href="/concepts/">Concepts</a><a href="/#subscribe">Subscribe</a></nav>
+</header>
+<main>
+<article>
+<p class="crumbs"><a href="/">Home</a> / <a href="/concepts/">Concepts</a> / <a href="/concepts/#crypto">Crypto &amp; digital money</a></p>
+<h1>Public and private keys</h1>
+<p class="dek"><strong>If Bitcoin is just numbers, what stops someone taking yours?</strong> Bitcoin is protected by a pair of keys: a public one anyone can see and a private one only you hold. One-way math makes it easy to create the lock and practically impossible to work backwards to the key.</p>
+<p class="meta">CONCEPT · CRYPTO &AMP; DIGITAL MONEY · 4 DRAWINGS</p>
+<section class="frame">
+<img src="img/01-small.webp" srcset="img/01-small.webp 540w, img/01.webp 1080w" sizes="400px" width="540" height="675" alt="Public and private keys, slide 1 of 4: There&#x27;s no bank vault and no password reset. Whoever holds the private key controls the coins, which makes the key the most important thing in crypto.">
+<div><p class="chap">The question</p><p>There&#x27;s no bank vault and no password reset. Whoever holds the private key controls the coins, which makes the key the most important thing in crypto.</p></div>
+</section>
+<section class="frame">
+<img src="img/02-small.webp" srcset="img/02-small.webp 540w, img/02.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Public and private keys, slide 2 of 4: Your private key makes your public key in a split second. Going the other way would take today&#x27;s computers far longer than the age of the universe. That one-way math is the whole lock.">
+<div><p class="chap">How it works</p><p>Your private key makes your public key in a split second. Going the other way would take today&#x27;s computers far longer than the age of the universe. That one-way math is the whole lock.</p></div>
+</section>
+<section class="frame">
+<img src="img/03-small.webp" srcset="img/03-small.webp 540w, img/03.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Public and private keys, slide 3 of 4: Either you hold your key in your own wallet, or a company like an exchange holds it for you. One puts all the responsibility on you; the other asks you to trust someone.">
+<div><p class="chap">Going further</p><p>Either you hold your key in your own wallet, or a company like an exchange holds it for you. One puts all the responsibility on you; the other asks you to trust someone.</p></div>
+</section>
+<section class="frame">
+<img src="img/04-small.webp" srcset="img/04-small.webp 540w, img/04.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Public and private keys, slide 4 of 4: In 17 years, nobody has broken Bitcoin&#x27;s math. The big thefts, like Mt. Gox and Bybit, came from stolen company keys and weak security around the network.">
+<div><p class="chap">Real example</p><p>In 17 years, nobody has broken Bitcoin&#x27;s math. The big thefts, like Mt. Gox and Bybit, came from stolen company keys and weak security around the network.</p></div>
+</section>
+<section class="box"><h2>Go deeper</h2>
+<p>Think of a glass box in a town square. Everyone can see the box and the padlock (your <strong>public key</strong>, or the address made from it). Only one key opens it (your <strong>private key</strong>).</p>
+<p>When you send Bitcoin, your wallet uses the private key to create a digital signature. Anyone can check the signature against the public key and confirm it's genuine, but nobody can work backwards from the signature or the padlock to the key. Bitcoin uses a kind of math called elliptic-curve cryptography for this.</p>
+<p>That's also why losing your key is permanent: there's no one to call. And it's why "not your keys, not your coins" became a crypto saying: if an exchange holds your key, your coins are only as safe as that company.</p>
+</section>
+<section class="box"><h2>Seen in the news</h2><ul>
+<li><a href="/stories/bitcoin-encryption-scare-december-2026/">Nobody hacked Bitcoin. So why did it lose a quarter of its value in a week?</a> <span style="color:#8a8a8a">· Dec 5, 2026</span></li>
+</ul></section>
+<section style="margin:36px 0"><p class="lab">Related concepts</p><div class="grid">
+<a class="card" href="/concepts/quantum-computers-and-encryption/"><img src="/concepts/quantum-computers-and-encryption/img/card.webp" width="432" height="540" loading="lazy" alt="Quantum computers and encryption"><span>Quantum computers and encryption</span></a>
+<a class="card" href="/concepts/etfs/"><img src="/concepts/etfs/img/card.webp" width="432" height="540" loading="lazy" alt="ETFs (exchange-traded funds)"><span>ETFs (exchange-traded funds)</span></a>
+</div></section>
+<section class="box"><h2>Sources</h2><ul class="src">
+<li><a href="https://www.dlnews.com/articles/markets/bybit-heist-surpasses-2024-biggest-hacks-triple-scale-mt-gox/" rel="nofollow">DL News: Bybit&#x27;s ~$1.5B heist and Mt. Gox&#x27;s 850,000 BTC</a></li>
+<li><a href="https://cointelegraph.com/news/biggest-crypto-hack-history-bybit-exploit-security-blo" rel="nofollow">Cointelegraph: biggest crypto hacks in history</a></li>
+</ul><p style="font-size:14px;color:#a8a8a8;margin-bottom:0">Simplified for clarity. For education only, not financial advice.</p></section>
+</article>
+<section class="cta" id="join">
+<h2>One money story a day, drawn simply</h2>
+<p style="color:#d2d2d2">Each daily story comes with the concept behind it.</p>
+<form action="/#subscribe" method="post">
+<label for="email" class="sr">Email address</label>
+<input id="email" name="email" type="email" required placeholder="you@email.com">
+<button type="submit">Subscribe</button>
+</form>
+</section>
+</main>
+<footer>Stickonomist · Money, drawn simply. · <a href="/concepts/">All concepts</a> · <a href="/stories/">Daily stories</a> · Education only, not financial advice.</footer>
+</div>
+</body>
+</html>

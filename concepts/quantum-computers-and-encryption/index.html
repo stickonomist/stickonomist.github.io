@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum computers and encryption, Explained Simply in Drawings | Stickonomist</title>
+<meta name="description" content="Could a new kind of computer unlock the world&#x27;s secrets? A big enough quantum computer could solve the math puzzles that protect Bitcoin, banking apps and most websites. It doesn&#x27;t exist yet, so the race is to switch to quantum-proof locks first.">
+<link rel="canonical" href="https://stickonomist.github.io/concepts/quantum-computers-and-encryption/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stickonomist">
+<meta property="og:title" content="Quantum computers and encryption, Explained Simply in Drawings | Stickonomist">
+<meta property="og:description" content="Could a new kind of computer unlock the world&#x27;s secrets? A big enough quantum computer could solve the math puzzles that protect Bitcoin, banking apps and most websites. It doesn&#x27;t exist yet, so the race is to switch to quantum-proof locks first.">
+<meta property="og:url" content="https://stickonomist.github.io/concepts/quantum-computers-and-encryption/">
+<meta property="og:image" content="https://stickonomist.github.io/concepts/quantum-computers-and-encryption/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stickonomist.github.io/concepts/quantum-computers-and-encryption/img/share.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Quantum computers and encryption, explained simply",
+   "description": "A big enough quantum computer could solve the math puzzles that protect Bitcoin, banking apps and most websites. It doesn't exist yet, so the race is to switch to quantum-proof locks first.",
+   "image": "https://stickonomist.github.io/concepts/quantum-computers-and-encryption/img/share.jpg",
+   "datePublished": "2026-12-05",
+   "dateModified": "2026-12-05",
+   "author": {
+    "@type": "Organization",
+    "name": "Stickonomist",
+    "url": "https://stickonomist.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Stickonomist",
+    "url": "https://stickonomist.github.io/"
+   },
+   "mainEntityOfPage": "https://stickonomist.github.io/concepts/quantum-computers-and-encryption/",
+   "articleSection": "Concepts"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Stickonomist",
+     "item": "https://stickonomist.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Concepts",
+     "item": "https://stickonomist.github.io/concepts/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Quantum computers and encryption"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a;color:#eeece4;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.7}
+a{color:#f2d06b}a:hover{color:#fff3c4}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{font-family:'Permanent Marker',cursive;font-size:26px;color:#eeece4;text-decoration:none}
+.nav a{margin-left:20px;font-size:15px;text-decoration:none}
+.crumbs{font-family:'Special Elite',monospace;font-size:14px;color:#a8a8a8;letter-spacing:1px;text-transform:uppercase}
+.crumbs a{color:#a8a8a8}
+h1{font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.08;margin:14px 0 14px}
+.dek{font-size:21px;color:#d2d2d2;max-width:760px;margin:0 0 10px}
+.meta,.chap,.lab{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.meta{color:#a8a8a8}.chap,.lab{color:#f2d06b;margin:0 0 6px}
+h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:32px;line-height:1.15;margin:0 0 14px}
+.frame{display:flex;flex-wrap:wrap;gap:36px;align-items:center;border-top:1px solid #262626;padding:36px 0}
+.frame img{width:400px;max-width:100%;height:auto;border-radius:14px;flex:0 0 auto}
+.frame>div{flex:1 1 340px;min-width:0}
+.box{background:#141414;border-radius:16px;padding:28px 30px;margin:36px 0}
+.box h2{font-size:28px}
+.box ul{padding-left:20px;margin:0}.box li{margin-bottom:8px}
+ul.src{font-size:15px;color:#d2d2d2}
+.sec{border-top:1px solid #262626;padding:40px 0}
+.sec h2{font-size:36px;margin-bottom:4px}
+.sec .sd{color:#a8a8a8;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{display:block;text-decoration:none;color:#eeece4;background:#141414;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:auto;display:block}
+.card span{display:block;padding:12px 14px 14px;font-weight:600;font-size:17px;line-height:1.35}
+.card:hover span{color:#f2d06b}
+.soon{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.soon span{font-size:14px;color:#8a8a8a;border:1px dashed #3a3a3a;border-radius:999px;padding:5px 12px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.jump a{font-size:15px;text-decoration:none;border:1px solid #3a3a3a;border-radius:999px;padding:6px 14px;color:#eeece4}
+.jump a:hover{border-color:#f2d06b;color:#f2d06b}
+.cta{text-align:center;padding:48px 0 64px}
+.cta form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.cta input{flex:1 1 260px;max-width:360px;min-height:50px;padding:0 16px;border-radius:12px;border:2px solid #454545;background:#1a1a1a;color:#eeece4;font-size:16px;font-family:inherit}
+.cta button{min-height:50px;padding:0 24px;border:none;border-radius:12px;background:#f2d06b;color:#0a0a0a;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer}
+footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8a8a8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/">Stickonomist</a>
+<nav class="nav"><a href="/stories/">Daily Stories</a><a href="/concepts/">Concepts</a><a href="/#subscribe">Subscribe</a></nav>
+</header>
+<main>
+<article>
+<p class="crumbs"><a href="/">Home</a> / <a href="/concepts/">Concepts</a> / <a href="/concepts/#crypto">Crypto &amp; digital money</a></p>
+<h1>Quantum computers and encryption</h1>
+<p class="dek"><strong>Could a new kind of computer unlock the world&#x27;s secrets?</strong> A big enough quantum computer could solve the math puzzles that protect Bitcoin, banking apps and most websites. It doesn&#x27;t exist yet, so the race is to switch to quantum-proof locks first.</p>
+<p class="meta">CONCEPT · CRYPTO &AMP; DIGITAL MONEY · 4 DRAWINGS</p>
+<section class="frame">
+<img src="img/01-small.webp" srcset="img/01-small.webp 540w, img/01.webp 1080w" sizes="400px" width="540" height="675" alt="Quantum computers and encryption, slide 1 of 4: Most of the internet&#x27;s locks rely on math that ordinary computers can&#x27;t undo. A large quantum computer could, in theory, find a shortcut, so the question is who changes their locks first.">
+<div><p class="chap">The question</p><p>Most of the internet&#x27;s locks rely on math that ordinary computers can&#x27;t undo. A large quantum computer could, in theory, find a shortcut, so the question is who changes their locks first.</p></div>
+</section>
+<section class="frame">
+<img src="img/02-small.webp" srcset="img/02-small.webp 540w, img/02.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Quantum computers and encryption, slide 2 of 4: Quantum computers aren&#x27;t faster at everything. They&#x27;re potentially much faster at a few specific puzzles, and those happen to be the ones guarding Bitcoin, banks and websites.">
+<div><p class="chap">How it works</p><p>Quantum computers aren&#x27;t faster at everything. They&#x27;re potentially much faster at a few specific puzzles, and those happen to be the ones guarding Bitcoin, banks and websites.</p></div>
+</section>
+<section class="frame">
+<img src="img/03-small.webp" srcset="img/03-small.webp 540w, img/03.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Quantum computers and encryption, slide 3 of 4: The threat starts before the machine exists. Anything copied today and stored could be unlocked later, which is why secrets meant to last decades are already at risk.">
+<div><p class="chap">Going further</p><p>The threat starts before the machine exists. Anything copied today and stored could be unlocked later, which is why secrets meant to last decades are already at risk.</p></div>
+</section>
+<section class="frame">
+<img src="img/04-small.webp" srcset="img/04-small.webp 540w, img/04.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Quantum computers and encryption, slide 4 of 4: Estimates of the machine needed keep shrinking, but today&#x27;s computers are still far too small. Meanwhile, much of the web has already quietly switched to quantum-proof locks.">
+<div><p class="chap">Real example</p><p>Estimates of the machine needed keep shrinking, but today&#x27;s computers are still far too small. Meanwhile, much of the web has already quietly switched to quantum-proof locks.</p></div>
+</section>
+<section class="box"><h2>Go deeper</h2>
+<p>An ordinary computer works through possibilities one step at a time. A <strong>quantum computer</strong> uses the strange rules of physics at very small scales to tackle certain problems in a completely different way. In 1994 mathematician Peter Shor showed that such a machine could break the kind of math used by most of today's encryption.</p>
+<p>Its power is measured in <strong>qubits</strong>, its basic working parts. In 2022, researchers estimated about 13 million would be needed to crack one Bitcoin key in a day; Google's quantum team has since estimated fewer than 500,000. Today's machines have thousands.</p>
+<p>The fix already exists: new <strong>post-quantum</strong> (quantum-proof) locks built on different math, approved as US standards in 2024. Browsers and big websites are switching first; banks and blockchains, with older systems and more people to coordinate, are slower. Attackers' strategy in the meantime is "steal now, read later": copy encrypted data today and wait.</p>
+</section>
+<section class="box"><h2>Seen in the news</h2><ul>
+<li><a href="/stories/bitcoin-encryption-scare-december-2026/">Nobody hacked Bitcoin. So why did it lose a quarter of its value in a week?</a> <span style="color:#8a8a8a">· Dec 5, 2026</span></li>
+</ul></section>
+<section style="margin:36px 0"><p class="lab">Related concepts</p><div class="grid">
+<a class="card" href="/concepts/public-and-private-keys/"><img src="/concepts/public-and-private-keys/img/card.webp" width="432" height="540" loading="lazy" alt="Public and private keys"><span>Public and private keys</span></a>
+<a class="card" href="/concepts/leverage-and-liquidation/"><img src="/concepts/leverage-and-liquidation/img/card.webp" width="432" height="540" loading="lazy" alt="Leverage and liquidation"><span>Leverage and liquidation</span></a>
+</div></section>
+<section class="box"><h2>Sources</h2><ul class="src">
+<li><a href="https://www.schneier.com/blog/archives/2022/02/breaking-245-bit-elliptic-curve-encryption-with-a-quantum-computer.html" rel="nofollow">Schneier on Security: the 2022 13-million-qubit estimate</a></li>
+<li><a href="https://heise.de/-11244911" rel="nofollow">heise: Google Quantum AI&#x27;s estimate</a></li>
+<li><a href="https://quantumstate.news/news/2026/12/01/cloudflare-says-anthropics-lattice-papers-do-not-threaten-deployed" rel="nofollow">Cloudflare: 73% of human traffic post-quantum; today&#x27;s machines have thousands of qubits, Dec 1, 2026</a></li>
+<li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" rel="nofollow">The Record: NSA urges faster switch, Dec 2, 2026</a></li>
+</ul><p style="font-size:14px;color:#a8a8a8;margin-bottom:0">Simplified for clarity. For education only, not financial advice.</p></section>
+</article>
+<section class="cta" id="join">
+<h2>One money story a day, drawn simply</h2>
+<p style="color:#d2d2d2">Each daily story comes with the concept behind it.</p>
+<form action="/#subscribe" method="post">
+<label for="email" class="sr">Email address</label>
+<input id="email" name="email" type="email" required placeholder="you@email.com">
+<button type="submit">Subscribe</button>
+</form>
+</section>
+</main>
+<footer>Stickonomist · Money, drawn simply. · <a href="/concepts/">All concepts</a> · <a href="/stories/">Daily stories</a> · Education only, not financial advice.</footer>
+</div>
+</body>
+</html>
