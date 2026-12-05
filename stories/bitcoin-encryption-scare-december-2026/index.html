@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why Did a Security Warning Crash Bitcoin? The Encryption Scare, Explained | Stickonomist</title>
-<meta name="description" content="Bitcoin fell 12% in a day, yet its lock never broke. How Bitcoin's keys work, why the real worry is the new locks, which 30% of coins are exposed, and why Bitcoin is slow to upgrade.">
+<title>Nobody Hacked Bitcoin. So Why Did It Lose a Quarter in a Week? | Stickonomist</title>
+<meta name="description" content="Bitcoin fell below $44,000 in its worst week since FTX, yet nothing was hacked. The encryption scare explained: how Bitcoin's lock works, what AI found, which coins are exposed, why banks fell too, and whether blockchain is the problem or the fix.">
 <link rel="canonical" href="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stickonomist">
-<meta property="og:title" content="The lock didn't break. So why did Bitcoin fall 12%?">
-<meta property="og:description" content="The encryption scare, explained in eight drawings.">
+<meta property="og:title" content="Nobody hacked Bitcoin. So why did it lose a quarter in a week?">
+<meta property="og:description" content="The encryption scare, explained in 14 drawings.">
 <meta property="og:url" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/">
 <meta property="og:image" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="article:published_time" content="2026-12-04">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The lock didn't break. So why did Bitcoin fall 12%?">
-<meta name="twitter:description" content="The encryption scare, explained in eight drawings.">
+<meta name="twitter:title" content="Nobody hacked Bitcoin. So why did it lose a quarter in a week?">
+<meta name="twitter:description" content="The encryption scare, explained in 14 drawings.">
 <meta name="twitter:image" content="https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/share.jpg">
 <script type="application/ld+json">
 {
@@ -26,10 +26,10 @@
   "@graph": [
     {
       "@type": "NewsArticle",
-      "headline": "The lock didn't break. So why did Bitcoin fall 12%?",
+      "headline": "Nobody hacked Bitcoin. So why did it lose a quarter in a week?",
       "description": "How Bitcoin's keys work, why the real worry is the new post-quantum locks, which coins are exposed, and why Bitcoin is slow to upgrade.",
       "datePublished": "2026-12-04",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-05",
       "image": [
         "https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/share.jpg",
         "https://stickonomist.github.io/stories/bitcoin-encryption-scare-december-2026/img/01.webp"
@@ -81,6 +81,8 @@ ul.gloss{padding-left:20px;margin:0}ul.gloss li{margin-bottom:8px}.frame ul{padd
 .cta button{min-height:50px;padding:0 24px;border:none;border-radius:12px;background:#f2d06b;color:#0a0a0a;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer}
 footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8a8a8}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+details{margin:4px 0 0}details summary{cursor:pointer;color:#f2d06b;font-family:'Special Elite',monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;list-style:none;padding:6px 0}details summary::-webkit-details-marker{display:none}details summary::before{content:"+ "}details[open] summary::before{content:"− "}details[open]{border-left:2px solid #2a2a2a;padding-left:16px;margin-top:8px}details p,details li{color:#d2d2d2;font-size:17px}
+.frame{align-items:center}
 </style>
 </head>
 <body>
@@ -93,95 +95,187 @@ footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8
 <main>
 <article>
 <p class="crumbs"><a href="/">Home</a> / <a href="/stories/">Daily Stories</a> / Dec 4, 2026</p>
-<h1>The lock didn't break. So why did Bitcoin fall 12%?</h1>
-<p class="dek">Nobody hacked Bitcoin this week, and no coins were stolen. Yet it had its worst day since February. The real story is not about the lock Bitcoin uses today. It's about the new locks the world was planning to switch to, and how fast AI is getting at math.</p>
-<p class="meta">DAILY STORY · DECEMBER 4, 2026 · 7-MINUTE READ</p>
+<h1>Nobody hacked Bitcoin. So why did it lose a quarter of its value in a week?</h1>
+<p class="dek">No coins were stolen and no code was broken. Yet a warning about encryption, a crack in the world's backup plan and a pile of borrowed money sent Bitcoin to its worst week since FTX. Here's the whole chain, from the math in your wallet to the locks on your bank.</p>
+<p class="meta">DAILY STORY · DECEMBER 5, 2026 · 4-MINUTE READ · 9 WITH DEEP DIVES</p>
 
 <section class="frame">
-<img src="img/01-small.webp" srcset="img/01-small.webp 540w, img/01.webp 1080w" sizes="400px" width="540" height="675" alt="An intact padlock labelled still locked next to a Bitcoin coin falling to 52,452 dollars, under the question: the lock didn't break, so why did Bitcoin fall 12 percent in a day?">
+<img src="img/01-small.webp" srcset="img/01-small.webp 540w, img/01.webp 1080w" sizes="400px" width="540" height="675" alt="Line chart of Bitcoin's daily price from November 28 to December 5, flat near 60,000 dollars until the NSA warning on December 2, then falling to 43,680 dollars. Caption: minus 27 percent since Sunday, nothing was stolen">
 <div><p class="chap">The question</p><h2>A crash without a crime</h2>
-<p>On Thursday, December 3, Bitcoin fell about 12% to roughly $52,450. At one point it touched $50,926, its lowest price since August 2024. It was its worst single day since February.</p>
-<p>Usually a fall like that has an obvious cause: a crypto company collapses, a hacker steals coins, or a government bans something. This time, nothing like that happened. The trigger was a warning from a US security agency, and a few math research papers that most investors will never read.</p>
-<p>To see why that was enough, start with how a Bitcoin is protected.</p>
+<p>No exchange went bust and no wallet was emptied. The trigger was a warning about math, and that's what makes this week unusual: Bitcoin lost hundreds of billions of dollars on a fear, not a crime.</p>
+<details><summary>Go deeper</summary>
+<p>On Sunday, November 29, one Bitcoin was worth about $60,000. By Saturday morning it was below $44,000: down more than a quarter in six days, and about 65% below its October 2025 record of $126,198. It was Bitcoin's worst week since the FTX collapse in 2022.</p>
+<p>Normally a fall like that has a villain: a crypto exchange goes bust, a hacker empties wallets, a government bans something. This time nothing was stolen and nothing was broken. The trigger was a security warning about <em>math</em>.</p>
+<p>So how does a warning about math wipe out hundreds of billions of dollars? To answer that, we have to follow the chain of events, then open up the lock itself.</p>
+</details>
 </div>
 </section>
 
 <section class="frame">
-<img src="img/02-small.webp" srcset="img/02-small.webp 540w, img/02.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A padlock everyone can see and a yellow key only you hold. Below: making the lock from the key is easy, working out the key from the lock is practically impossible">
-<div><p class="chap">The lock</p><h2>A padlock everyone can see, a key only you hold</h2>
+<img src="img/02-small.webp" srcset="img/02-small.webp 540w, img/02.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A timeline from November 30 to December 5: Anthropic's paper, the NSA warning, Bitcoin minus 12 percent with record losses, the jobs report and flash crash to 41,666 dollars, and Bitcoin near 43,700 dollars">
+<div><p class="chap">What happened</p><h2>Six days, one chain reaction</h2>
+<p>The order matters. Each step made the next one worse: a research paper raised doubt, a government warning made it official, and borrowed money turned worry into a crash.</p>
+<details><summary>Go deeper</summary>
+<p><strong>Nov 30:</strong> AI company Anthropic publishes research showing a theoretical way to attack two of the new "quantum-proof" encryption standards the world was planning to switch to.</p>
+<p><strong>Dec 2:</strong> The US National Security Agency tells operators of sensitive government systems to "immediately accelerate" their move to quantum-proof encryption, after AI companies privately reported "recent discoveries". Eight tech giants, including Apple, Google, Microsoft and Amazon, publicly back the call.</p>
+<p><strong>Dec 3:</strong> Bitcoin falls about 12%. $715.6 million leaves US Bitcoin funds in a day. Holders lock in $4 billion of losses, the most ever in a single day, according to Glassnode.</p>
+<p><strong>Dec 4:</strong> The US jobs report shows 6,000 jobs <em>lost</em>, against forecasts of a gain. Late that evening, Bitcoin flash-crashes to $41,666 as $3.6 billion of borrowed bets are force-closed.</p>
+</details>
+</div>
+</section>
+
+<section class="frame">
+<img src="img/03-small.webp" srcset="img/03-small.webp 540w, img/03.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A yellow castle labelled the Bitcoin network, 17 years never broken, surrounded by red boxes for the biggest heists: Bybit 1.5 billion dollars in 2025, Mt. Gox 850,000 bitcoins in 2014, Ronin 620 million dollars in 2022">
+<div><p class="chap">Was it hacked?</p><h2>The castle stands. The neighbors get robbed.</h2>
+<p>"Bitcoin can't be hacked" has been true of the network itself. What's new is that, for the first time in years, people asked whether the castle wall could one day crack, not just the houses around it.</p>
+<details><summary>Go deeper</summary>
+<p>People often say "Bitcoin can't be hacked," and in one sense that's true. In 17 years, nobody has ever broken the math that protects Bitcoin itself.</p>
+<p>But plenty of people have lost Bitcoin and other crypto to thieves. The biggest heists all hit <em>companies around</em> the network, not the network: the Mt. Gox exchange lost about 850,000 bitcoins by 2014; the Ronin bridge lost $620 million in 2022; the Bybit exchange lost about $1.5 billion in 2025, the largest crypto theft ever. Those were stolen keys, hacked company wallets and sloppy security.</p>
+<p>Think of Bitcoin as a castle that has never fallen, surrounded by houses that keep getting burgled. This week's scare was different: for the first time in years, people asked whether the castle wall itself could one day crack.</p>
+</details>
+</div>
+</section>
+
+<section class="frame">
+<img src="img/04-small.webp" srcset="img/04-small.webp 540w, img/04.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A padlock labelled public key and a yellow key labelled private key. Below: key to padlock takes a split second, padlock back to key would take longer than the age of the universe">
+<div><p class="chap">How the lock works</p><h2>A padlock everyone can see. A key only you hold.</h2>
+<p>Your banking app and messaging apps rely on the same kind of one-way math. So this was never only a Bitcoin story.</p>
+<details><summary>Go deeper</summary>
 <p>Imagine your Bitcoin sits in a glass box in the middle of a busy town square. Everyone can see the box and the padlock on it. Only one key in the world opens it, and you hold it.</p>
-<p>That's roughly how Bitcoin works. Your secret key (Bitcoin people call it your <em>private key</em>) is a very long secret number. From it, your wallet creates the padlock (the <em>public key</em>), which anyone can look at. When you send Bitcoin, you prove you have the key without ever showing it.</p>
-<p>The clever part: making the padlock from the key is easy, but working out the key by staring at the padlock is practically impossible. It's like mixing paint. Yellow and blue make green in a second, but nobody can un-mix the green back into the exact yellow and blue. Today's fastest computers would need far longer than the age of the universe to do it.</p>
-<p>Your banking app and messaging apps use the same kind of one-way math. As long as nobody can un-mix the paint, your coins are safe.</p>
+<p>That's roughly how it works. Your <strong>key</strong> (Bitcoin people call it a <em>private key</em>) is a huge secret number. From it, your wallet makes the <strong>padlock</strong> (the <em>public key</em>), which anyone can see. When you spend, you prove you hold the key without ever showing it.</p>
+<p>The trick: turning a key into a padlock takes a split second, but working backwards from the padlock to the key would take today's fastest computers far longer than the age of the universe. It's like mixing paint. Yellow and blue make green instantly; nobody can un-mix the green.</p>
+<p>Your banking app and messaging apps use the same kind of one-way math.</p>
+</details>
 </div>
 </section>
 
 <section class="frame">
-<img src="img/03-small.webp" srcset="img/03-small.webp 540w, img/03.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Today's lock, used by Bitcoin and banks, with an upgrade arrow to a new quantum-proof lock that has a red crack in it: a crack in the escape route">
-<div><p class="chap">The twist</p><h2>The crack was in the escape route</h2>
-<p>For years, experts have known about one machine that could, in theory, un-mix the paint: a <strong>quantum computer</strong>. An ordinary computer is like a person trying keys in a lock one by one. A big enough quantum computer would be more like a master locksmith who can study the padlock and work out a shortcut to the key. Such a machine doesn't exist yet, but people are building them.</p>
-<p>So the world made a plan: swap today's padlocks for new, <strong>quantum-proof</strong> ones built on a completely different kind of math puzzle. In 2024 the US agency that sets official technical standards approved the new designs. Governments and banks have started switching.</p>
-<p>Then, on November 30, AI company Anthropic published research showing a theoretical way to pick two of those new quantum-proof locks. It stressed this is not a practical danger: the attack would need a perfect computer the size of a galaxy. But it said it now felt less sure that the math behind the new locks will hold up in the long run.</p>
-<p>Two days later, the US National Security Agency told the people running sensitive government systems to "immediately accelerate" their switch to quantum-proof locks. Officials said several AI companies had reported "recent discoveries" affecting some of today's security systems. They haven't said which ones.</p>
-<p class="num">The surprise: the worry was not that Bitcoin's lock broke. It was that the escape route, the new lock everyone planned to move to, might be weaker than hoped.</p>
+<img src="img/05-small.webp" srcset="img/05-small.webp 540w, img/05.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Today's lock, used by Bitcoin, banks and apps, with an arrow labelled the plan to a yellow quantum-proof lock that has a red crack in it">
+<div><p class="chap">What changed</p><h2>The crack wasn't in Bitcoin's lock. It was in the escape route.</h2>
+<p>The plan to swap today's locks for quantum-proof ones is the world's backup plan. Even a theoretical crack in the backup made markets ask: what else is AI about to find?</p>
+<details><summary>Go deeper</summary>
+<p>Experts have long known one machine could, in theory, un-mix the paint: a big enough <strong>quantum computer</strong>. An ordinary computer tries keys one by one. A quantum computer is more like a master locksmith who studies the padlock and finds a shortcut.</p>
+<p>So the world had a plan: swap today's padlocks for new <strong>quantum-proof</strong> ones, approved by the US standards agency in 2024. Most of the web has started switching.</p>
+<p>Anthropic's research found a theoretical way to attack two of those new locks. It would need a perfect computer the size of a galaxy, so it's no practical danger. But it dented confidence in the escape route. And the Financial Times reported that private disclosures from OpenAI and Anthropic prompted the NSA's warning.</p>
+<p>The unsettling question for markets wasn't "is Bitcoin broken?" It was "what else is AI about to find?"</p>
+</details>
 </div>
 </section>
 
 <section class="frame">
-<img src="img/04-small.webp" srcset="img/04-small.webp 540w, img/04.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A tiny bar labelled today and a tall red bar labelled needed, showing the size of quantum computer required to break Bitcoin, next to a stick figure at a blackboard labelled AI doing math">
-<div><p class="chap">The real fear</p><h2>Not today's threat, but how fast things are moving</h2>
-<p>Officials were careful to say these AI advances "do not present an immediate and widespread threat" to the security we use today. No quantum computer today can crack Bitcoin.</p>
-<p>But look at how the estimates have moved. A quantum computer's power is measured in <em>qubits</em>, its basic working parts, a bit like the cylinders in an engine. In 2022, researchers reckoned you'd need about 13 million of them to crack one Bitcoin key in a day. Google's quantum team now thinks fewer than 500,000 could do it in about nine minutes, though probably not before the 2030s. The machine needed keeps getting smaller.</p>
-<p>That's the real fear. Security experts assumed they had years, maybe decades, to change the locks. If AI keeps finding shortcuts in the math, that time could shrink. Nobody knows by how much, and markets hate not knowing.</p>
-<p>Not everyone was alarmed. One leading cryptography professor said the bigger mistake would be to <em>slow down</em> the switch to new locks, because today's older locks are the easiest for a future quantum computer to pick.</p>
+<img src="img/06-small.webp" srcset="img/06-small.webp 540w, img/06.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Bar chart on a log scale of qubits needed to crack one Bitcoin key: 13 million in a 2022 estimate, under 500,000 in Google's 2026 estimate, and thousands in today's machines">
+<div><p class="chap">How close is it?</p><h2>The machine doesn't exist yet. But it keeps getting smaller.</h2>
+<p>The warning is about getting ready, not about an attack this year. But each new estimate needs a smaller machine, and that shrinking timeline is what investors are pricing.</p>
+<details><summary>Go deeper</summary>
+<p>No quantum computer today can crack a Bitcoin key. The machines that exist have thousands of <em>qubits</em>, the basic working parts of a quantum computer, a bit like cylinders in an engine.</p>
+<p>What worries people is the trend. In 2022, researchers estimated you'd need about 13 million qubits to crack a Bitcoin key within a day. Google's quantum team now estimates fewer than 500,000 could do it in about nine minutes, probably not before the 2030s. Every new estimate makes the machine smaller.</p>
+<p>Not everyone thinks this week changed the timeline. Morgan Stanley argued that the NSA's warning doesn't mean powerful quantum computers are arriving any sooner than expected. The warning is about getting ready, not about an attack.</p>
+</details>
 </div>
 </section>
 
 <section class="frame">
-<img src="img/05-small.webp" srcset="img/05-small.webp 540w, img/05.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Ten Bitcoin coins, three of them red: about 3 in 10 Bitcoin already have their padlock on show. Exposed groups: old wallets including Satoshi's coins, reused addresses, and crypto exchanges">
-<div><p class="chap">Who is exposed</p><h2>About 3 in 10 coins already have their padlock on show</h2>
-<p>Here's a detail most headlines skip. To pick a lock, an attacker first needs to see the padlock. For most Bitcoin, the padlock is still hidden inside a sealed envelope. Bitcoin's public record book only shows a scrambled fingerprint of it. The envelope only gets opened when the owner spends from it.</p>
-<p>But for a big chunk of Bitcoin, the envelope is already open. Research firm Glassnode counts about <strong>6.04 million Bitcoin, or 30.2% of all coins</strong>, with the padlock on show. They come from three places:</p>
-<ul>
-<li><strong>Very old wallets.</strong> In Bitcoin's early days, padlocks were shown openly. That includes coins believed to belong to Bitcoin's mysterious creator, Satoshi Nakamoto.</li>
-<li><strong>Reused envelopes.</strong> People who keep receiving money at an address they've already spent from, so the padlock is already out.</li>
-<li><strong>Crypto exchanges.</strong> Trading platforms that hold coins for their customers account for about 1.63 million of these coins.</li>
-</ul>
-<p class="num">Why it matters: if a lock-picking machine ever arrives, these coins are first in line, and the owners wouldn't even need to be doing anything for them to be taken.</p>
+<img src="img/07-small.webp" srcset="img/07-small.webp 540w, img/07.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Ten Bitcoin coins, three of them red: 6.04 million bitcoins, 30.2 percent of all coins, have their padlock on show, from the oldest wallets, reused addresses and exchanges">
+<div><p class="chap">Who is exposed?</p><h2>3 in 10 coins already have their padlock on show</h2>
+<p>Most Bitcoin hides its padlock until the owner spends. These coins don't, including coins believed to belong to Satoshi. That's why some 17-year-old wallets suddenly moved this week.</p>
+<details><summary>Go deeper</summary>
+<p>Here's the detail most headlines miss. To pick a lock, you first need to see the padlock. For most Bitcoin, the padlock is still hidden in a sealed envelope: the public record shows only a scrambled fingerprint of it until the owner spends.</p>
+<p>But for a big chunk, the envelope is already open. Glassnode counts about <strong>6.04 million bitcoins, or 30.2% of all coins</strong>, with the padlock visible. They sit in the oldest wallet formats (including coins believed to belong to Bitcoin's mysterious creator, Satoshi Nakamoto), in addresses people reused after spending, and on exchanges, which hold about 1.63 million exposed coins.</p>
+<p>Some owners reacted fast. Within a day of the warning, wallets that had been untouched for about 17 years moved at least 2,900 bitcoins, worth about $150 million, into newer address types that keep the padlock hidden, according to Chainalysis.</p>
+</details>
 </div>
 </section>
 
 <section class="frame">
-<img src="img/06-small.webp" srcset="img/06-small.webp 540w, img/06.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A bank with one person making one decision, compared with Bitcoin where a crowd of thousands must agree. Then every owner must move their own coins, and lost coins can never move">
-<div><p class="chap">Why it's slow</p><h2>A bank changes its locks. Bitcoin has to vote.</h2>
-<p>When a bank wants better security, a small team decides and the IT department rolls it out. Customers barely notice.</p>
-<p>Bitcoin has no boss and no head office. It's run by thousands of volunteers, computer operators, companies and users around the world. Changing its rules is like changing the rules of a sport played in every country at once with no governing body: everyone has to agree, and that usually takes years.</p>
-<p>Work has started. Developers have written a proposal for a new kind of address that keeps the padlock hidden (it's called BIP-360, short for "Bitcoin Improvement Proposal"). It is still a draft, and even its authors call it a first step. A tougher draft would give everyone about five years to move their coins to the new locks, then freeze any coins left behind.</p>
-<p>And that's the hardest part. New locks only protect coins whose owners actually move them. Coins whose keys are lost, and there are many, can never be moved. Freeze them, or leave them for a future thief? Both answers are uncomfortable.</p>
+<img src="img/08-small.webp" srcset="img/08-small.webp 540w, img/08.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Four boxes: borrowed bets, 3.62 billion dollars force-sold in 24 hours; ETF exits, 716 million dollars on December 3; panic selling, a record 4 billion dollars of losses; weak economy, minus 6,000 US jobs">
+<div><p class="chap">Why so hard?</p><h2>Fear lit the match. Four things poured fuel.</h2>
+<p>A scary headline rarely knocks a quarter off an asset on its own. Borrowed money is the multiplier: each forced sale pushes the price lower and trips the next one, like dominoes.</p>
+<details><summary>Go deeper</summary>
+<p>A scary headline alone rarely knocks a quarter off an asset in a week. This one landed on a pile of dry wood.</p>
+<p><strong>Borrowed bets.</strong> Many traders buy crypto with borrowed money. When the price falls past a line, the platform sells their coins automatically to get its loan back. Each forced sale pushes the price lower and trips the next trader's line, like dominoes. Over 24 hours to Friday evening, $3.62 billion of bets were wiped out across 497,530 traders; $2.36 billion went in a single hour.</p>
+<p><strong>Fund investors leaving.</strong> US Bitcoin funds lost $715.6 million on Thursday alone, after a record $6.2 billion left in November.</p>
+<p><strong>Panic selling.</strong> Glassnode recorded $4 billion of losses locked in on Thursday, the most ever in one day, almost all from people who bought in the past two years.</p>
+<p><strong>A weaker economy.</strong> The US unexpectedly lost 6,000 jobs in November, yet traders still expect the Fed to raise interest rates on December 9, which tends to hurt risky assets.</p>
+</details>
 </div>
 </section>
 
 <section class="frame">
-<img src="img/07-small.webp" srcset="img/07-small.webp 540w, img/07.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Falling dominoes: worry plus borrowed money equals a crash. The price falls, so borrowed bets get force-sold, so the price falls more">
-<div><p class="chap">Why −12%</p><h2>Worry plus borrowed money equals a crash</h2>
-<p>Worry alone rarely knocks 12% off something in a day. Borrowed money does.</p>
-<p>Many crypto traders bet with money they've borrowed from the trading platform. It works a bit like a mortgage with a hair trigger: if the price falls below a certain line, the platform automatically sells your coins to get its loan back, without asking you.</p>
-<p>Those automatic sales push the price down further, which crosses the next trader's line, which triggers more selling. Like dominoes. On Thursday, more than $2 billion of these borrowed bets were wiped out, and the value of all cryptocurrencies combined dropped below $2 trillion.</p>
-<p>So the warning didn't cause a 12% fall on its own. It tipped the first domino in a market full of borrowed money.</p>
+<img src="img/09-small.webp" srcset="img/09-small.webp 540w, img/09.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Bar chart of December 3 share moves: US bank ETF minus 2 percent, Bank of America minus 2.1 percent, JPMorgan and Citigroup minus 1.3 percent. Below: the real bank risk, steal now, read later">
+<div><p class="chap">Is my bank next?</p><h2>Banks use the same kind of lock. Their shares fell too.</h2>
+<p>Your balance isn't about to be stolen; banks can reverse fraud and order new locks. The quieter risk is spies copying encrypted data today to read once the machine exists.</p>
+<details><summary>Go deeper</summary>
+<p>Bitcoin wasn't the only thing that wobbled. On the day after the warning, Bank of America fell 2.1%, JPMorgan and Citigroup 1.3% each, and a fund tracking US bank shares hit its lowest close since May.</p>
+<p>Your bank balance isn't about to be stolen, though. Banks have something Bitcoin doesn't: a boss who can order new locks, and the power to reverse fraud. The bigger worry for banks is quieter. It's called <strong>"steal now, read later."</strong> Spies can copy encrypted bank data today, store it, and unlock it years from now once the machine exists. Anything that must stay secret for decades, from deal terms to customer records, is already exposed.</p>
+<p>That's why regulators and the Federal Reserve now talk about the switch as an urgent risk, not a routine IT upgrade.</p>
+</details>
 </div>
 </section>
 
 <section class="frame">
-<img src="img/08-small.webp" srcset="img/08-small.webp 540w, img/08.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Markets price doubt, not proof. A checklist of what to watch: Bitcoin's upgrade plan, quantum computer progress, checks on the new locks, and whether holders move exposed coins">
+<img src="img/10-small.webp" srcset="img/10-small.webp 540w, img/10.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Bars showing the share of human web traffic to Cloudflare using quantum-proof locks: 32 percent in January 2025, 47 percent in October 2025, 73 percent in December 2026. Cloudflare aims for 2027, Google 2029, big bank software suppliers have no public timetable">
+<div><p class="chap">Who's ready?</p><h2>Most of the web has quietly changed its locks</h2>
+<p>You probably already use quantum-proof encryption: your browser switched without telling you. The slowest part is the old software that runs banks behind the scenes.</p>
+<details><summary>Go deeper</summary>
+<p>Here's the surprise: much of the internet already switched. Cloudflare, which handles a large share of web traffic, says 73% of human visits to its network now use quantum-proof encryption, up from 32% in January 2025. Your browser probably did it without telling you.</p>
+<p>Big tech is speeding up. Cloudflare this week pulled its deadline to be fully quantum-proof forward to 2027. Google is aiming for 2029.</p>
+<p>The laggards are the deep plumbing of finance. A report from the CSIS think tank notes that FIS, Fiserv and Jack Henry, which run core systems for a large share of US banks, haven't published full timetables. Changing locks on a website is quick; changing them inside decades-old banking software is not.</p>
+</details>
+</div>
+</section>
+
+<section class="frame">
+<img src="img/11-small.webp" srcset="img/11-small.webp 540w, img/11.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="A list of four weaknesses marked with red crosses: everything is public, no undo button, no boss, lost keys. Caption: a bank swaps locks, Bitcoin has to vote">
+<div><p class="chap">Is blockchain the problem?</p><h2>What makes Bitcoin special also makes it slow to fix</h2>
+<p>Bitcoin's strengths become weaknesses here. The hardest question: should coins whose owners never upgrade, including lost ones, eventually be frozen?</p>
+<details><summary>Go deeper</summary>
+<p>Bitcoin's design choices are its strengths, but here they become weaknesses.</p>
+<p><strong>Everything is public,</strong> so exposed padlocks stay on display forever. <strong>There's no undo button,</strong> so stolen coins can't be clawed back the way a bank reverses fraud. <strong>There's no boss,</strong> so changing the rules needs broad agreement among thousands of developers, miners, companies and users, which usually takes years. And <strong>lost keys</strong> are permanent: an upgrade only protects coins whose owners actively move them.</p>
+<p>That last point is the hardest. One draft proposal would give everyone about five years to move to new locks, then freeze coins left behind, possibly including Satoshi's. Freeze them, or leave them for a future thief? Both answers break something Bitcoin promised.</p>
+</details>
+</div>
+</section>
+
+<section class="frame">
+<img src="img/12-small.webp" srcset="img/12-small.webp 540w, img/12.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Scoreboard: Zcash plus 24 percent with quantum-proof signatures planned within weeks, QRL plus 40 percent, Ethereum's upgrade plan, Bitcoin developers targeting January 2027 for drafts">
+<div><p class="chap">Or the solution?</p><h2>Blockchains can change locks too, in public</h2>
+<p>No head office to hack, and every change is debated in public. Some blockchains moved within days. Bitcoin's developers say quantum-proof signatures are now their top priority.</p>
+<details><summary>Go deeper</summary>
+<p>The flip side: a blockchain has no head office to break into and no single point of failure, and every change is debated in the open.</p>
+<p>And some moved fast this week. Zcash developers proposed quantum-proof signatures they aim to ship within weeks; its coin jumped about 24% in a day while Bitcoin fell. Quantum Resistant Ledger, built quantum-proof from day one, rose more than 40%. Ethereum co-founder Vitalik Buterin laid out an upgrade path, noting most of the work falls on wallets.</p>
+<p>Bitcoin's core developers, including Pieter Wuille and Matt Corallo, say quantum-proof signatures are now their top priority, with draft proposals targeted for the end of January 2027.</p>
+<p class="num">The verdict: neither banks nor blockchains are safe by nature. Safety comes from how fast you can change the locks.</p>
+</details>
+</div>
+</section>
+
+<section class="frame">
+<img src="img/13-small.webp" srcset="img/13-small.webp 540w, img/13.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Two columns. Winners on December 3: Arqit plus 45 percent, Zcash plus 24 percent, D-Wave plus 10 percent, IonQ plus 9 percent. Losers: Bitcoin minus 12 percent, MARA minus 8 percent, Coinbase minus 5 percent, Bank of America minus 2.1 percent">
+<div><p class="chap">Winners and losers</p><h2>How the market voted the day after the warning</h2>
+<p>Markets sorted the world into 'ready' and 'exposed' within hours. Bitcoin's biggest fans say the threat isn't real; they can be right about the math and still lose money on the mood.</p>
+<details><summary>Go deeper</summary>
+<p>Markets sorted the world into "ready" and "exposed" within hours. On December 3, quantum and security names rallied: Arqit up about 45%, D-Wave 10%, IonQ 9%. Bitcoin-linked companies fell: miner MARA down 8%, Coinbase down 5%.</p>
+<p>Some big believers blinked. Metaplanet, the second-largest public company holding Bitcoin, changed its rules to allow selling about 15% of its coins, though it says no sale has been decided.</p>
+<p>Others pushed back. Michael Saylor, whose company Strategy holds the most Bitcoin of any public firm, said: "There isn't a credible threat." Elon Musk agreed. Both can be right about the math and still lose money on the mood.</p>
+</details>
+</div>
+</section>
+
+<section class="frame">
+<img src="img/14-small.webp" srcset="img/14-small.webp 540w, img/14.webp 1080w" sizes="400px" width="540" height="675" loading="lazy" alt="Markets price doubt, not proof. Checklist: December 9 Fed decision, January 2027 Bitcoin developers' drafts due, whether Satoshi-era coins move, whether ETF investors come back">
 <div><p class="chap">What to watch</p><h2>Markets price doubt, not proof</h2>
-<p>A dollar is backed by the US government. A share is backed by a company. Bitcoin is backed by nothing except a belief that its lock can't be picked. That makes it unusually sensitive to doubt, even when, as this week, nothing has actually been broken.</p>
-<p>Four things will tell you whether this was a blip or the start of something bigger:</p>
+<p>Bitcoin is backed by one belief: that its lock can't be picked. That makes it unusually sensitive to doubt. These four dates will show whether this was a panic or a turning point.</p>
+<details><summary>Go deeper</summary>
+<p>A dollar is backed by the US government. A share is backed by a company. Bitcoin is backed by one belief: that its lock can't be picked. That makes it unusually sensitive to doubt, even in a week when nothing was actually broken.</p>
+<p>Four things will tell you whether this was a panic or a turning point:</p>
 <ul>
-<li><strong>Bitcoin's upgrade plan.</strong> Does the proposal to hide padlocks win support, and how quickly?</li>
-<li><strong>Quantum computers.</strong> Any big jump in their size shortens the clock.</li>
-<li><strong>Checks on the new locks.</strong> Experts are now testing whether the quantum-proof designs need fixing.</li>
-<li><strong>Exposed coins.</strong> Watch whether exchanges and big holders move coins into sealed envelopes.</li>
+<li><strong>Dec 9:</strong> the Fed's rate decision. A hike would add pressure on all risky assets.</li>
+<li><strong>End of January 2027:</strong> Bitcoin developers' target for quantum-proof draft proposals.</li>
+<li><strong>Any day:</strong> whether the oldest coins, including Satoshi's, ever move.</li>
+<li><strong>Every week:</strong> whether fund investors come back.</li>
 </ul>
+<p>ETF analyst James Seyffart put it simply: Bitcoin needs a quantum-proof plan, and to carry it out, before it can set new records.</p>
+</details>
 </div>
 </section>
 
@@ -194,6 +288,7 @@ footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8
 <li><strong>Qubit:</strong> a quantum computer's basic working part. More qubits means a more powerful machine.</li>
 <li><strong>Quantum-proof (post-quantum) security:</strong> new locks designed so even a big quantum computer can't pick them.</li>
 <li><strong>Crypto exchange:</strong> an app or website where people buy, sell and store crypto, like a brokerage for coins.</li>
+<li><strong>Bitcoin fund (ETF):</strong> a stock-market fund that holds Bitcoin, so people can own it through a normal brokerage account.</li>
 <li><strong>Leverage:</strong> betting with borrowed money. It makes gains and losses bigger.</li>
 <li><strong>Liquidation:</strong> when a platform automatically sells a borrower's coins because the price fell too far.</li>
 </ul>
@@ -201,20 +296,35 @@ footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8
 
 <section class="box">
 <h2>Sources</h2>
-<p style="font-size:15px;color:#a8a8a8;margin-top:0">Figures as reported up to December 4, 2026.</p>
+<p style="font-size:15px;color:#a8a8a8;margin-top:0">Figures as reported up to the morning of December 5, 2026. Prices move fast; check live data.</p>
 <ul class="src">
-<li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" rel="nofollow">The Record, Feds: AI firms disclosed "recent discoveries" on cryptography; NSA wants quicker switch to quantum resistance, Dec 2, 2026</a></li>
-<li><a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" rel="nofollow">Al Jazeera, Anthropic unveils method to theoretically break post-quantum encryption, Dec 1, 2026</a></li>
-<li><a href="https://www.cbsnews.com/news/nsa-post-quantum-security-ai-quantum-computing/" rel="nofollow">CBS News, NSA urges agencies to strengthen defenses as AI and quantum computing threaten encryption, Dec 3, 2026</a></li>
-<li><a href="https://www.nextgov.com/cybersecurity/2026/12/anthropic-research-raises-questions-about-security-post-quantum-encryption/417476/" rel="nofollow">Nextgov/FCW, Anthropic research raises questions about security of post-quantum encryption</a></li>
-<li><a href="https://insights.glassnode.com/measuring-bitcoins-quantum-exposed-supply/" rel="nofollow">Glassnode, Measuring Bitcoin's quantum-exposed supply</a></li>
-<li><a href="https://www.coindesk.com/tech/2026/04/25/clock-is-ticking-for-bitcoin-to-prevent-quantum-threat-as-it-could-drain-6-9-million-btc-including-satoshi-s" rel="nofollow">CoinDesk, Clock is ticking for bitcoin to prevent quantum threat, Apr 25, 2026</a></li>
-<li><a href="https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not" rel="nofollow">Cointelegraph, Bitcoin's quantum upgrade path: what BIP-360 changes and what it does not</a></li>
-<li><a href="https://decrypt.co/364450/new-bitcoin-proposal-would-freeze-coins-to-counter-quantum-threat" rel="nofollow">Decrypt, New Bitcoin proposal would freeze coins to counter quantum threat (BIP-361)</a></li>
-<li><a href="https://heise.de/-11244911" rel="nofollow">heise, Quantum computer researchers: Bitcoin encryption breakable in a few years (Google Quantum AI estimate)</a></li>
-<li><a href="https://www.schneier.com/blog/archives/2022/02/breaking-245-bit-elliptic-curve-encryption-with-a-quantum-computer.html" rel="nofollow">Schneier on Security, Breaking 256-bit elliptic curve encryption with a quantum computer (2022 estimate)</a></li>
-<li><a href="https://cryptobriefing.com/bitcoin-quantum-security-6-million-coins-exposed/" rel="nofollow">Crypto Briefing, Bitcoin faces a quantum security challenge with roughly 6 million coins exposed</a></li>
-<li><a href="https://eurasiabusinessnews.com/2026/12/04/stock-market-today-december-3-2026-bitcoin-slides-12-on-fears-ai-could-crack-crypto-security-nasdaq-gains-0-3-gold-jumps-to-3733/" rel="nofollow">Eurasia Business News, Stock Market Today, Dec 3, 2026</a> (price, liquidations and market value, citing Reuters and The Block)</li>
+<li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" rel="nofollow">The Record: Feds say AI firms disclosed "recent discoveries" on cryptography; NSA wants quicker switch, Dec 2</a></li>
+<li><a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" rel="nofollow">Joint statement on transition to post-quantum cryptography (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle), Dec 2</a></li>
+<li><a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" rel="nofollow">Al Jazeera: Anthropic unveils method to theoretically break post-quantum encryption, Dec 1</a></li>
+<li><a href="https://pro.thestreet.com/market-commentary/an-encryption-scare-sinks-bitcoin-and-lifts-cyber-stocks-but-the-sp-500-shrugs-it-off" rel="nofollow">TheStreet Pro: An encryption scare sinks Bitcoin and lifts cyber stocks (FT report on OpenAI and Anthropic disclosures; bank share moves), Dec 3</a></li>
+<li><a href="https://www.thestreet.com/crypto/markets/bitcoin-crashes-below-44000-in-worst-week-since-ftx" rel="nofollow">TheStreet: Bitcoin crashes below $44,000 in worst week since FTX (prices, Glassnode, CoinGlass, ETF flows, Metaplanet), Dec 4</a></li>
+<li><a href="https://bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears" rel="nofollow">Bloomberg: Bitcoin tumbles below $42,000 on AI-driven encryption fears, Dec 4</a></li>
+<li><a href="https://news.bitcoin.com/market-updates/bitcoin-price-sinks-to-41666-as-3-62b-in-liquidations-shake-markets/" rel="nofollow">Bitcoin.com News: $3.62B in liquidations, $2.36B in one hour (CoinGlass), Dec 4</a></li>
+<li><a href="https://en.cryptonomist.ch/2026/12/04/bitcoin-etfs-outflows/" rel="nofollow">The Cryptonomist: Bitcoin ETF outflows hit $715.6M; developers' January 2027 target; Seyffart, Dec 4</a></li>
+<li><a href="https://www.coinglass.com/currencies/BTC" rel="nofollow">CoinGlass: Bitcoin daily prices</a></li>
+<li><a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" rel="nofollow">CNBC: Payrolls drop 6,000 in November, Dec 4</a></li>
+<li><a href="https://insights.glassnode.com/measuring-bitcoins-quantum-exposed-supply/" rel="nofollow">Glassnode: Measuring Bitcoin's quantum-exposed supply</a></li>
+<li><a href="https://financefeeds.com/2900-btc-worth-150-million-awakens-from-dormant/" rel="nofollow">FinanceFeeds: 2,900 BTC from 17-year-dormant wallets moves (Chainalysis), Dec 4</a></li>
+<li><a href="https://heise.de/-11244911" rel="nofollow">heise: Google Quantum AI estimate for breaking Bitcoin's cryptography</a></li>
+<li><a href="https://www.schneier.com/blog/archives/2022/02/breaking-245-bit-elliptic-curve-encryption-with-a-quantum-computer.html" rel="nofollow">Schneier on Security: the 2022 13-million-qubit estimate</a></li>
+<li><a href="https://cryptobriefing.com/morgan-stanley-nsa-quantum-warning" rel="nofollow">Crypto Briefing: Morgan Stanley says NSA warning doesn't move the clock, Dec 4</a></li>
+<li><a href="https://www.csis.org/analysis/us-banking-system-ready-post-quantum-future" rel="nofollow">CSIS: Is the U.S. banking system ready for a post-quantum future?</a></li>
+<li><a href="https://www.americanbanker.com/news/why-banks-must-treat-quantum-threats-as-a-present-risk" rel="nofollow">American Banker: Why banks must treat quantum threats as a present risk</a></li>
+<li><a href="https://quantumstate.news/news/2026/12/01/cloudflare-says-anthropics-lattice-papers-do-not-threaten-deployed" rel="nofollow">Cloudflare's response: 73% of human traffic post-quantum, Dec 1</a></li>
+<li><a href="https://x.com/CloudflareRadar/status/2044364347183337528" rel="nofollow">Cloudflare Radar: 32% in January 2025</a></li>
+<li><a href="https://technologychecker.io/blog/post-quantum-encryption-statistics" rel="nofollow">Cloudflare Radar data via TechnologyChecker (October 2025 figure)</a></li>
+<li><a href="https://explainx.ai/blog/cloudflare-project-quantum-leap-fully-post-quantum-2027-december-2026" rel="nofollow">Cloudflare moves full post-quantum target to 2027, Dec 3</a></li>
+<li><a href="https://www.dlnews.com/articles/markets/bybit-heist-surpasses-2024-biggest-hacks-triple-scale-mt-gox/" rel="nofollow">DL News: Bybit heist vs Mt. Gox</a></li>
+<li><a href="https://cointelegraph.com/news/biggest-crypto-hack-history-bybit-exploit-security-blo" rel="nofollow">Cointelegraph: Biggest crypto hacks in history (Ronin)</a></li>
+<li><a href="https://www.coinreporter.io/2026/12/zcash-jumps-24-percent-bonsai-quantum-resistant-upgrade/" rel="nofollow">CoinReporter: Zcash jumps 24%; QRL up 40%+ (Decrypt), Dec 4</a></li>
+<li><a href="https://crypto.news/ethereum-price-prediction-vitalik-quantum-security/" rel="nofollow">crypto.news: Vitalik Buterin's quantum security plan, Dec 4</a></li>
+<li><a href="https://tldrdailynews.com/news/business/technology/quantum-stocks-surge-as-nsa-urges-encryption-shift-amid-crypto-plunge-yx91vov6x8" rel="nofollow">Quantum stocks on Dec 3 (IonQ, D-Wave, Arqit)</a></li>
+<li><a href="https://247wallst.com/investing/2026/12/04/there-isnt-a-credible-threat-michael-saylor-says-of-the-quantum-scare-strategy-still-is-still-down-6-as-bitcoin-stocks-stay-under-pressure/" rel="nofollow">24/7 Wall St: Saylor and Musk on the quantum scare; Coinbase and MARA, Dec 4</a></li>
 </ul>
 <p style="font-size:14px;color:#a8a8a8">For education only. Not financial advice.</p>
 </section>
