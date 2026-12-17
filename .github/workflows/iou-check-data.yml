@@ -1,0 +1,47 @@
+name: IOU Check data
+
+# Pulls the latest SEC figures for the IOU Check tool and commits them.
+# Runs weekly, by hand, and whenever the fetch script changes.
+on:
+  schedule:
+    - cron: "17 11 * * 1"   # Mondays, 11:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/iou-check/scripts/**"
+      - ".github/workflows/iou-check-data.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iou-check-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch SEC figures
+        env:
+          # The SEC asks for a contact in the User-Agent. Set a repository
+          # variable SEC_USER_AGENT (e.g. "Stickonomist you@example.com") to use yours.
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python tools/iou-check/scripts/fetch_iou.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- tools/iou-check/data; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "stickonomist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/iou-check/data
+          git commit -m "IOU Check: refresh SEC data"
+          git push

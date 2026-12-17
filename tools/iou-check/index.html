@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The IOU Check: What Does This Company Really Owe? | Stickonomist</title>
+<meta name="description" content="Debt is only the part a company has to show you. Type a ticker to see the guarantees, must-pay contracts and unopened leases sitting beside it, straight from SEC filings.">
+<link rel="canonical" href="https://stickonomist.github.io/tools/iou-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stickonomist">
+<meta property="og:title" content="The IOU Check: what does this company really owe?">
+<meta property="og:description" content="Debt is only the part a company has to show you. See the promises sitting beside it.">
+<meta property="og:url" content="https://stickonomist.github.io/tools/iou-check/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0a;color:#eeece4;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:#f2d06b}a:hover{color:#fff3c4}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{font-family:'Permanent Marker',cursive;font-size:26px;color:#eeece4;text-decoration:none}
+.nav a{margin-left:20px;font-size:15px;text-decoration:none}
+.crumbs{font-family:'Special Elite',monospace;font-size:14px;color:#a8a8a8;letter-spacing:1px;text-transform:uppercase}
+.crumbs a{color:#a8a8a8}
+.intro{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
+.intro .copy{flex:999 1 520px;min-width:0}
+.intro .sam{flex:1 1 150px;display:flex;justify-content:center}
+h1{font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(38px,6vw,62px);line-height:1.08;margin:14px 0 14px}
+.dek{font-size:21px;color:#d2d2d2;max-width:720px;margin:0 0 10px}
+.chap{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#f2d06b;margin:0 0 6px}
+h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:32px;line-height:1.15;margin:0 0 10px}
+form.find{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px;max-width:620px}
+form.find input{flex:1 1 240px;min-height:54px;padding:0 18px;border-radius:12px;border:2px solid #454545;background:#1a1a1a;color:#eeece4;font-size:19px;font-family:inherit;text-transform:uppercase;letter-spacing:1px}
+form.find input::placeholder{color:#8c8c8c;text-transform:none;letter-spacing:0}
+form.find input:focus{outline:none;border-color:#f2d06b}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:none;border-radius:12px;background:#f2d06b;color:#0a0a0a;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;letter-spacing:.5px}
+.btn:hover{background:#ffe08a}
+a.btn{text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chips button{font-family:Inter,sans-serif;font-weight:600;font-size:14px;letter-spacing:.5px;padding:7px 12px;border-radius:999px;border:1px solid #3a3a3a;background:#141414;color:#d2d2d2;cursor:pointer}
+.chips button:hover,.chips button[aria-pressed=true]{border-color:#f2d06b;color:#f2d06b}
+.msg{font-size:16px;color:#a8a8a8;min-height:26px}
+.board{position:relative;background:#1e2120;border-radius:18px;padding:30px 30px 24px;margin:26px 0 40px;box-shadow:0 0 0 1px #2b2f2d inset}
+.board .who{font-family:'Permanent Marker',cursive;font-size:34px;line-height:1.1;margin:0;padding-right:150px}
+.board .asof{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:1px;color:#a8a8a8;margin:6px 0 0}
+.stamp{position:absolute;top:26px;right:26px;transform:rotate(-8deg);border:3px solid #3e9b5e;color:#5fbf7f;font-family:'Permanent Marker',cursive;font-size:22px;padding:2px 12px;border-radius:8px;opacity:.9}
+.lead{font-size:19px;margin:20px 0 4px;max-width:760px}
+.chart{width:100%;height:auto;display:block;margin:10px 0 0}
+.chart text{font-family:Inter,sans-serif}
+.links{font-size:15px;color:#d2d2d2;margin:14px 0 0;padding-left:20px}
+.links li{margin:2px 0}
+.src{font-size:14px;color:#8b918e;margin:16px 0 0}
+.box{background:#141414;border-radius:16px;padding:28px 30px;margin:40px 0}
+.box h2{font-size:28px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:14px}
+.terms h3{font-family:Inter,sans-serif;font-size:17px;font-weight:700;margin:0 0 4px;color:#f2d06b}
+.terms p{margin:0;font-size:16px;color:#d2d2d2}
+ol.how{padding-left:22px;color:#d2d2d2}
+ol.how li{margin:6px 0}
+.cta{text-align:center;padding:24px 0 64px}
+footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8a8a8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){.board{padding:22px 18px}.board .who{font-size:28px;padding-right:0;margin-top:44px}.stamp{top:16px;right:16px;font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/">Stickonomist</a>
+<nav class="nav"><a href="/stories/">Daily Stories</a><a href="/concepts/">Concepts</a><a href="/#subscribe">Join the list</a></nav>
+</header>
+
+<main>
+<p class="crumbs"><a href="/">Home</a> / Tools / The IOU Check</p>
+<div class="intro">
+<div class="copy">
+<h1>What does this company really owe?</h1>
+<p class="dek">Debt is only the part a company has to put on its balance sheet. Beside it sit promises: guarantees, must-pay contracts and leases on buildings that aren't open yet. Pick a company and see both, straight from its own SEC filings.</p>
+</div>
+<div class="sam" aria-hidden="true">
+<svg width="150" height="190" viewBox="0 0 150 190" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Sam: stick figure, oversized head, yellow cap, checking his receipt -->
+ <circle cx="70" cy="58" r="34" fill="#FFF8EC" stroke="#FBF8F0" stroke-width="3"/>
+ <path d="M38 50 Q40 20 72 20 Q100 21 104 46 Z" fill="#F2C230" stroke="#1F2328" stroke-width="3"/>
+ <path d="M100 44 L124 48" stroke="#F2C230" stroke-width="7"/>
+ <circle cx="60" cy="60" r="3.5" fill="#1F2328"/><circle cx="82" cy="60" r="3.5" fill="#1F2328"/>
+ <path d="M56 51 L65 49 M78 49 L87 52" stroke="#1F2328" stroke-width="2.5"/>
+ <path d="M64 76 Q71 72 78 76" stroke="#1F2328" stroke-width="2.5"/>
+ <path d="M70 92 L70 140 M70 140 L56 180 M70 140 L84 180" stroke="#FBF8F0" stroke-width="4"/>
+ <path d="M70 104 L98 112 L108 96" stroke="#FBF8F0" stroke-width="4"/>
+ <path d="M70 104 L48 124" stroke="#FBF8F0" stroke-width="4"/>
+ <path d="M104 70 L132 70 L132 104 L128 101 L124 104 L120 101 L116 104 L112 101 L108 104 L104 101 Z" fill="#FBF8F0" stroke="#1F2328" stroke-width="2"/>
+ <path d="M109 79 H127 M109 86 H123 M109 93 H126" stroke="#1F2328" stroke-width="2"/>
+</svg>
+</div>
+</div>
+
+<form class="find" id="find" autocomplete="off">
+<label for="ticker" class="sr">Company ticker</label>
+<input id="ticker" name="ticker" list="tickers" placeholder="Type a ticker, like NVDA" maxlength="8">
+<datalist id="tickers"></datalist>
+<button class="btn" type="submit">Check the receipt</button>
+</form>
+<div class="chips" id="chips" aria-label="Companies you can check"></div>
+<p class="msg" id="msg" role="status">Loading the latest filings…</p>
+
+<section id="result" hidden></section>
+
+<section class="box">
+<p class="chap">What you're looking at</p>
+<h2>Four lines on the receipt</h2>
+<div class="terms">
+<div><h3>Long-term debt</h3><p>Money the company has borrowed and must pay back over more than a year. This is the number companies quote when they say how much they owe.</p></div>
+<div><h3>Guarantees</h3><p>The company has promised to pay if someone else can't, like co-signing a friend's car loan. The figure is the most it could ever have to pay.</p></div>
+<div><h3>Must-pay contracts</h3><p>Deals to buy chips, power or computing time that the company has to pay for whether it uses them or not. Accountants call these purchase obligations.</p></div>
+<div><h3>Leases not yet started</h3><p>Rent the company has signed up for on buildings, often data centers, that haven't opened yet. It isn't on the balance sheet until the keys are handed over.</p></div>
+</div>
+</section>
+
+<section class="box">
+<p class="chap">Before you read too much into it</p>
+<h2>What this can't tell you</h2>
+<ol class="how">
+<li><strong>Missing isn't zero.</strong> Companies label these numbers differently, and some only describe their promises in the text of the filing. When a line says "not tagged", open the filing and search for "commitments" and "guarantee".</li>
+<li><strong>Promises aren't debt.</strong> A guarantee figure is the worst case, and many promises are never called. The Federal Reserve makes the same point about its own estimate of more than $3 trillion in AI-related commitments.</li>
+<li><strong>Dates can differ.</strong> Companies don't update every figure every quarter, so each line shows its own date.</li>
+</ol>
+</section>
+
+<section class="cta">
+<h2>Get one money story a day</h2>
+<p class="dek" style="margin:0 auto 18px">Drawn simply, in plain English.</p>
+<a class="btn" href="/#subscribe">Join the list</a>
+</section>
+</main>
+
+<footer>
+<p>Education only, not financial advice. Figures come from companies' own filings via <a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a> and are refreshed every week. <span id="updated"></span></p>
+<p>© Stickonomist</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var LABELS = {
+    debt: "Long-term debt",
+    guarantees: "Guarantees",
+    purchase: "Must-pay contracts",
+    leases: "Leases not yet started"
+  };
+  var ORDER = ["debt", "guarantees", "purchase", "leases"];
+  var C = {ink:"#1F2328", chalk:"#FBF8F0", yellow:"#F2C230", grey:"#8B918E", dim:"#4a4f4c", board:"#1e2120"};
+  var data = null;
+  var byTicker = {};
+  var $ = function(id){ return document.getElementById(id); };
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function money(v){
+    var a = Math.abs(v);
+    if (a >= 1e12) return "$" + (v/1e12).toFixed(2).replace(/\.?0+$/,"") + " trillion";
+    if (a >= 1e9) return "$" + (v/1e9).toFixed(1).replace(/\.0$/,"") + " billion";
+    if (a >= 1e6) return "$" + Math.round(v/1e6).toLocaleString("en-US") + " million";
+    return "$" + Math.round(v).toLocaleString("en-US");
+  }
+  function short(v){
+    var a = Math.abs(v);
+    if (a >= 1e12) return "$" + (v/1e12).toFixed(2).replace(/\.?0+$/,"") + "T";
+    if (a >= 1e9) return "$" + (v/1e9).toFixed(1).replace(/\.0$/,"") + "B";
+    if (a >= 1e6) return "$" + Math.round(v/1e6).toLocaleString("en-US") + "M";
+    return "$" + Math.round(v).toLocaleString("en-US");
+  }
+  function niceDate(iso){
+    var d = new Date(iso + "T00:00:00Z");
+    return d.toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric", timeZone:"UTC"});
+  }
+  function quarter(iso){
+    var d = new Date(iso + "T00:00:00Z");
+    return d.toLocaleDateString("en-US", {month:"short", year:"2-digit", timeZone:"UTC"}).replace(" ", " '");
+  }
+  function filingUrl(cik, accn){
+    return "https://www.sec.gov/Archives/edgar/data/" + cik + "/" + accn.replace(/-/g, "") + "/" + accn + "-index.htm";
+  }
+  function chartWidth(){
+    var el = $("result");
+    var w = (el && el.clientWidth) ? el.clientWidth - 60 : 760;
+    return Math.round(Math.max(300, Math.min(760, w)));
+  }
+  function latest(item){ return item && item.history && item.history.length ? item.history[item.history.length - 1] : null; }
+
+  // Bars: what it owes vs what it has promised. Every bar starts at zero.
+  function compareChart(co){
+    var rows = ORDER.map(function(k){ return {key:k, label:LABELS[k], pt:latest(co.items[k])}; });
+    var vals = rows.filter(function(r){ return r.pt; }).map(function(r){ return r.pt.value; });
+    var peak = Math.max.apply(null, vals.concat([1]));
+    var W = chartWidth(), narrow = W < 560;
+    var left = narrow ? 0 : 200, right = narrow ? 86 : 150, rowH = narrow ? 76 : 62, y0 = 18;
+    var H = y0 + rows.length * rowH + 6;
+    var w = function(v){ return v / peak * (W - left - right); };
+    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(co.name) + ': long-term debt compared with guarantees, must-pay contracts and unstarted leases">';
+    rows.forEach(function(r, i){
+      var y = y0 + i * rowH;
+      if (narrow){
+        s += '<text x="0" y="' + (y + 4) + '" fill="' + C.chalk + '" font-size="15" font-weight="700">' + esc(r.label) + (r.pt ? '<tspan fill="' + C.grey + '" font-size="12" font-weight="400">  as of ' + esc(niceDate(r.pt.end)) + '</tspan>' : '') + '</text>';
+        y += 6;
+      } else {
+        s += '<text x="' + (left - 14) + '" y="' + (y + 22) + '" text-anchor="end" fill="' + C.chalk + '" font-size="16" font-weight="700">' + esc(r.label) + '</text>';
+      }
+      if (r.pt){
+        if (!narrow) s += '<text x="' + (left - 14) + '" y="' + (y + 41) + '" text-anchor="end" fill="' + C.grey + '" font-size="12">as of ' + esc(niceDate(r.pt.end)) + '</text>';
+        var bw = Math.max(w(r.pt.value), 3);
+        var fill = r.key === "debt" ? C.chalk : C.yellow;
+        s += '<rect x="' + left + '" y="' + (y + 6) + '" width="' + bw.toFixed(1) + '" height="30" rx="3" fill="' + fill + '" fill-opacity="' + (r.key === "debt" ? 0.85 : 1) + '"><title>' + esc(r.label + ": " + money(r.pt.value) + " (" + niceDate(r.pt.end) + ")") + '</title></rect>';
+        s += '<text x="' + (left + bw + 10) + '" y="' + (y + 27) + '" fill="' + C.chalk + '" font-size="17" font-weight="800">' + esc(short(r.pt.value)) + '</text>';
+      } else {
+        s += '<rect x="' + left + '" y="' + (y + 6) + '" width="' + (W - left - (narrow ? 0 : right)) + '" height="30" rx="3" fill="none" stroke="' + C.dim + '" stroke-dasharray="6 6"/>';
+        s += '<text x="' + (left + 14) + '" y="' + (y + 26) + '" fill="' + C.grey + '" font-size="14">Not tagged in the data. Read the filing.</text>';
+      }
+    });
+    return s + '</svg>';
+  }
+
+  // History of one promise, one bar per period end.
+  function trendChart(item, label){
+    var h = item.history.slice(-8);
+    var peak = Math.max.apply(null, h.map(function(p){ return p.value; }).concat([1]));
+    var W = chartWidth(), H = 250, left = 10, base = 200, top0 = 40;
+    var band = (W - left * 2) / h.length;
+    var bw = Math.min(64, band * 0.6);
+    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + ' over time">';
+    s += '<line x1="' + left + '" x2="' + (W - left) + '" y1="' + base + '" y2="' + base + '" stroke="' + C.dim + '" stroke-width="1.5"/>';
+    h.forEach(function(p, i){
+      var x = left + i * band + (band - bw) / 2;
+      var bh = p.value / peak * (base - top0);
+      var last = i === h.length - 1;
+      s += '<rect x="' + x.toFixed(1) + '" y="' + (base - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(bh, 1.5).toFixed(1) + '" rx="3" fill="' + C.yellow + '" fill-opacity="' + (last ? 1 : 0.55) + '"><title>' + esc(niceDate(p.end) + ": " + money(p.value)) + '</title></rect>';
+      s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (base - bh - 8).toFixed(1) + '" text-anchor="middle" fill="' + C.chalk + '" font-size="13" font-weight="' + (last ? 800 : 600) + '">' + esc(short(p.value)) + '</text>';
+      s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (base + 22) + '" text-anchor="middle" fill="' + C.grey + '" font-size="12">' + esc(quarter(p.end)) + '</text>';
+    });
+    return s + '</svg>';
+  }
+
+  var current = null;
+  function render(co){
+    current = co;
+    co = Object.assign({}, co, {name: co.display || co.name});
+    $("result").hidden = false;
+    var pts = ORDER.map(function(k){ return latest(co.items[k]); }).filter(Boolean);
+    var newest = pts.map(function(p){ return p.end; }).sort().pop();
+    var debt = latest(co.items.debt);
+    var promised = ["guarantees", "purchase", "leases"].filter(function(k){ return latest(co.items[k]); });
+
+    var lead;
+    if (!promised.length){
+      lead = esc(co.name) + " doesn't tag any of these promises in its structured filings. That doesn't mean it has none: open its latest annual report and search for \"commitments\".";
+    } else {
+      var parts = promised.map(function(k){ return LABELS[k].toLowerCase() + " of " + money(latest(co.items[k]).value); });
+      lead = (debt ? esc(co.name) + " reports " + money(debt.value) + " of long-term debt. Beside it, it discloses " : esc(co.name) + " discloses ") + esc(parts.join(", ").replace(/, ([^,]*)$/, " and $1")) + ".";
+    }
+
+    // Pick the promise whose history is the most interesting to show: the longest one.
+    var trendKey = promised.slice().sort(function(a, b){ return co.items[b].history.length - co.items[a].history.length; })[0];
+
+    var s = '<div class="board">';
+    s += '<span class="stamp">CHECKED ✓</span>';
+    s += '<p class="who">' + esc(co.display || co.name) + ' (' + esc(co.ticker) + ')</p>';
+    if (newest) s += '<p class="asof">Latest figure: ' + esc(niceDate(newest)) + '</p>';
+    s += '<p class="lead">' + lead + '</p>';
+    s += compareChart(co);
+    if (trendKey && co.items[trendKey].history.length > 1){
+      s += '<p class="chap" style="margin-top:26px">How it has changed</p>';
+      s += '<h2 style="font-size:26px">' + esc(LABELS[trendKey]) + ', by reporting date</h2>';
+      s += trendChart(co.items[trendKey], LABELS[trendKey]);
+    }
+    s += '<p class="chap" style="margin-top:22px">Read it yourself</p><ul class="links">';
+    ORDER.forEach(function(k){
+      var p = latest(co.items[k]);
+      if (p && p.accn) s += '<li>' + esc(LABELS[k]) + ': <a href="' + filingUrl(co.cik, p.accn) + '" target="_blank" rel="noopener">' + esc(p.form) + ' filed ' + esc(niceDate(p.filed)) + '</a></li>';
+    });
+    s += '<li>Every filing: <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=' + co.cik + '&type=10-K" target="_blank" rel="noopener">' + esc(co.name) + ' on SEC EDGAR</a></li>';
+    s += '</ul>';
+    s += '<p class="src">Source: ' + esc(co.name) + "'s own SEC filings (XBRL data, data.sec.gov). Figures are as reported, not adjusted or estimated. Guarantees are maximum amounts, not expected losses.</p>";
+    s += '</div>';
+    var box = $("result");
+    box.innerHTML = s;
+    box.hidden = false;
+    $("msg").textContent = "";
+    Array.prototype.forEach.call(document.querySelectorAll("#chips button"), function(b){ b.setAttribute("aria-pressed", b.dataset.t === co.ticker ? "true" : "false"); });
+  }
+
+  function show(t){
+    t = (t || "").trim().toUpperCase();
+    if (!t) return;
+    var co = byTicker[t];
+    if (!co){
+      $("result").hidden = true;
+      $("msg").textContent = t + " isn't on the list yet. This version covers " + Object.keys(byTicker).length + " AI-related companies; pick one below.";
+      return;
+    }
+    if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
+    render(co);
+  }
+
+  var rt;
+  window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ if (current) render(current); }, 150); });
+  $("find").addEventListener("submit", function(e){ e.preventDefault(); show($("ticker").value); });
+
+  fetch("data/companies.json", {cache:"no-cache"}).then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function(d){
+    data = d;
+    var dl = $("tickers"), chips = $("chips");
+    d.companies.forEach(function(co){
+      byTicker[co.ticker] = co;
+      var o = document.createElement("option"); o.value = co.ticker; o.label = co.name; dl.appendChild(o);
+      var b = document.createElement("button"); b.type = "button"; b.dataset.t = co.ticker; b.textContent = co.ticker; b.title = co.name;
+      b.addEventListener("click", function(){ $("ticker").value = co.ticker; show(co.ticker); });
+      chips.appendChild(b);
+    });
+    $("updated").textContent = "Last refreshed " + niceDate(d.updated) + ".";
+    $("msg").textContent = "";
+    show(location.hash.slice(1) || "NVDA");
+  }).catch(function(){
+    $("msg").textContent = "The figures didn't load. Try again in a minute.";
+  });
+})();
+</script>
+</body>
+</html>
