@@ -138,7 +138,13 @@ def pick(facts, spec):
 
 
 def main():
-    tickers = get_json("https://www.sec.gov/files/company_tickers.json")
+    try:
+        tickers = get_json("https://www.sec.gov/files/company_tickers.json")
+    except urllib.error.HTTPError as err:
+        # "::error::" lines show up as annotations on the GitHub Actions run.
+        print(f"::error::SEC ticker list returned HTTP {err.code}. "
+              "If this is 403, set the repository variable SEC_USER_AGENT to a name and contact email.")
+        sys.exit(1)
     cik_by_ticker = {row["ticker"].upper(): int(row["cik_str"]) for row in tickers.values()}
 
     companies = []
@@ -151,7 +157,7 @@ def main():
         try:
             data = get_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
         except urllib.error.HTTPError as err:
-            print(f"{ticker}: HTTP {err.code}", file=sys.stderr)
+            print(f"::warning::{ticker}: SEC returned HTTP {err.code}")
             continue
         facts = data.get("facts", {})
         record = {"ticker": ticker, "cik": cik, "name": data.get("entityName", ticker),
