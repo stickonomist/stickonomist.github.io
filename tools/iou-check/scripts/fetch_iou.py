@@ -46,7 +46,11 @@ OUT = Path(__file__).resolve().parents[1] / "data" / "companies.json"
 # every taxonomy the company files in (including its own custom tags) runs.
 CATEGORIES = {
     "debt": {
-        "tags": ["LongTermDebt", "LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations"],
+        "tags": [
+            "LongTermDebt", "LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations",
+            "LongTermNotesPayable", "NotesPayableNoncurrent", "SeniorNotesNoncurrent",
+            "DebtLongtermAndShorttermCombinedAmount",
+        ],
         "pattern": None,
     },
     "guarantees": {
@@ -127,7 +131,7 @@ def pick(facts, spec):
                     candidates.append((tax, tag, concept))
     best = None
     for tax, tag, concept in candidates:
-        s = series_for(usd_entries(concept))
+        s = [p for p in series_for(usd_entries(concept)) if p["value"] > 0]
         if not s:
             continue
         # Prefer the tag with the most recent period; on a tie, the earlier
@@ -169,6 +173,16 @@ def main():
                 continue
             tax, tag, label, s = found
             record["items"][key] = {"taxonomy": tax, "tag": tag, "label": label, "history": s[-12:]}
+        # A figure last reported long before the company's newest one is out of
+        # date (the company stopped tagging it), so treat it as not tagged.
+        ends = [v["history"][-1]["end"] for v in record["items"].values() if v]
+        if ends:
+            newest = max(ends)
+            cutoff = f"{int(newest[:4]) - 1}{newest[4:]}"  # one year before the newest figure
+            for key, v in record["items"].items():
+                if v and v["history"][-1]["end"] < cutoff:
+                    print(f"{ticker}: dropping stale {key} ({v['history'][-1]['end']})")
+                    record["items"][key] = None
         companies.append(record)
         got = [k for k, v in record["items"].items() if v]
         print(f"{ticker}: {record['name']} -> {', '.join(got) or 'nothing tagged'}")

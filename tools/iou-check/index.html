@@ -191,7 +191,7 @@ footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8
 
   // Bars: what it owes vs what it has promised. Every bar starts at zero.
   function compareChart(co){
-    var rows = ORDER.map(function(k){ return {key:k, label:LABELS[k], pt:latest(co.items[k])}; });
+    var rows = ORDER.map(function(k){ return {key:k, label:LABELS[k], pt:latest(co.items[k])}; }).filter(function(r){ return r.pt; });
     var vals = rows.filter(function(r){ return r.pt; }).map(function(r){ return r.pt.value; });
     var peak = Math.max.apply(null, vals.concat([1]));
     var W = chartWidth(), narrow = W < 560;
@@ -268,6 +268,8 @@ footer{border-top:1px solid #262626;padding:24px 0 40px;font-size:14px;color:#a8
     if (newest) s += '<p class="asof">Latest figure: ' + esc(niceDate(newest)) + '</p>';
     s += '<p class="lead">' + lead + '</p>';
     s += compareChart(co);
+    var missing = ORDER.filter(function(k){ return !latest(co.items[k]); }).map(function(k){ return LABELS[k].toLowerCase(); });
+    if (missing.length) s += '<p class="src" style="margin-top:6px">Not in the structured data: ' + esc(missing.join(", ")) + '. That doesn\'t mean zero. Search the filing for "commitments" and "guarantee".</p>';
     if (trendKey && co.items[trendKey].history.length > 1){
       s += '<p class="chap" style="margin-top:26px">How it has changed</p>';
       s += '<h2 style="font-size:26px">' + esc(LABELS[trendKey]) + ', by reporting date</h2>';
